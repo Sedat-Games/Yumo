@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trafik Macerası — Şehirde Güvenli Yolculuk</title>
+  <style>
+/* === 100% OFFLINE SELF-CONTAINED THEME & LAYOUT CSS (ZERO CDN REQUIRED) === */
+:root {
+  --background: #f1f5f9;
+  --card: #ffffff;
+  --border: #dbe3ef;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1120;
+    --card: #111827;
+    --border: #1f2937;
+    --foreground: #f8fafc;
+    --muted-foreground: #94a3b8;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+button { font-family: inherit; color: inherit; background: transparent; }
+h1, h2, p { margin: 0; }
+
+.antialiased { -webkit-font-smoothing: antialiased; }
+.m-0 { margin: 0; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.p-0 { padding: 0; }
+.p-0\.5 { padding: 0.125rem; }
+.p-1 { padding: 0.25rem; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.pl-1 { padding-left: 0.25rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-2 { padding-top: 0.5rem; }
+
+.select-none { user-select: none; -webkit-user-select: none; }
+.pointer-events-none { pointer-events: none; }
+.cursor-pointer { cursor: pointer; }
+.cursor-default { cursor: default; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.inset-0 { inset: 0; }
+.top-1 { top: 0.25rem; }
+.top-2\.5 { top: 0.625rem; }
+.left-2\.5 { left: 0.625rem; }
+.right-1 { right: 0.25rem; }
+.overflow-hidden { overflow: hidden; }
+
+.max-w-\[960px\] { max-width: 960px; }
+.max-w-md { max-width: 28rem; }
+.max-w-xl { max-width: 36rem; }
+.min-w-\[220px\] { min-width: 220px; }
+.min-h-\[28px\] { min-height: 28px; }
+.w-full { width: 100%; }
+.w-4 { width: 1rem; }
+.w-6 { width: 1.5rem; }
+.w-7 { width: 1.75rem; }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-20 { width: 5rem; }
+.w-36 { width: 9rem; }
+.w-\[76px\] { width: 76px; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-2 { height: 0.5rem; }
+.h-2\.5 { height: 0.625rem; }
+.h-4 { height: 1rem; }
+.h-6 { height: 1.5rem; }
+.h-7 { height: 1.75rem; }
+.h-10 { height: 2.5rem; }
+.h-12 { height: 3rem; }
+.h-16 { height: 4rem; }
+.h-20 { height: 5rem; }
+.h-36 { height: 9rem; }
+.h-\[76px\] { height: 76px; }
+.h-\[108px\] { height: 108px; }
+
+.rounded { border-radius: 0.25rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+
+.border { border-width: 1px; }
+.border-0 { border-width: 0; }
+.border-2 { border-width: 2px; }
+.border-4 { border-width: 4px; }
+.border-t { border-top-width: 1px; }
+.border-\[var\(--border\)\] { border-color: var(--border); }
+.border-\[var\(--primary\)\] { border-color: var(--primary); }
+.border-white { border-color: #ffffff; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-emerald-400 { border-color: #34d399; }
+.border-emerald-500 { border-color: #10b981; }
+.border-emerald-500\/30 { border-color: rgba(16,185,129,0.3); }
+.border-emerald-500\/50 { border-color: rgba(16,185,129,0.5); }
+.border-rose-500 { border-color: #f43f5e; }
+.border-rose-500\/30 { border-color: rgba(244,63,94,0.3); }
+.border-red-500\/30 { border-color: rgba(239,68,68,0.3); }
+.border-blue-400\/40 { border-color: rgba(96,165,250,0.4); }
+.border-blue-500\/30 { border-color: rgba(59,130,246,0.3); }
+.border-sky-500\/30 { border-color: rgba(14,165,233,0.3); }
+.border-amber-400\/50 { border-color: rgba(251,191,36,0.5); }
+.border-amber-500\/50 { border-color: rgba(245,158,11,0.5); }
+
+.bg-transparent { background-color: transparent; }
+.bg-\[var\(--background\)\] { background-color: var(--background); }
+.bg-\[var\(--background\)\]\/50 { background-color: var(--background); }
+.bg-\[var\(--card\)\] { background-color: var(--card); }
+.bg-\[var\(--primary\)\] { background-color: var(--primary); }
+.bg-white { background-color: #ffffff; }
+.bg-white\/95 { background-color: rgba(255,255,255,0.95); }
+.bg-sky-200 { background-color: #bae6fd; }
+.bg-slate-900\/65 { background-color: rgba(15,23,42,0.65); }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-amber-400\/20 { background-color: rgba(251,191,36,0.2); }
+.bg-amber-500 { background-color: #f59e0b; }
+.bg-amber-500\/10 { background-color: rgba(245,158,11,0.1); }
+.bg-blue-500\/15 { background-color: rgba(59,130,246,0.15); }
+.bg-red-500\/15 { background-color: rgba(239,68,68,0.15); }
+.bg-rose-500\/15 { background-color: rgba(244,63,94,0.15); }
+.bg-sky-500\/15 { background-color: rgba(14,165,233,0.15); }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-500\/10 { background-color: rgba(16,185,129,0.1); }
+.bg-emerald-500\/15 { background-color: rgba(16,185,129,0.15); }
+
+.bg-gradient-to-br.from-blue-600.to-indigo-600 { background-image: linear-gradient(to bottom right, #2563eb, #4f46e5); }
+.bg-gradient-to-br.from-blue-600.to-indigo-700 { background-image: linear-gradient(to bottom right, #2563eb, #4338ca); }
+.bg-gradient-to-r.from-blue-500.to-emerald-500 { background-image: linear-gradient(to right, #3b82f6, #10b981); }
+
+.text-\[var\(--foreground\)\] { color: var(--foreground); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+.text-\[var\(--primary\)\] { color: var(--primary); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+.text-white { color: #ffffff; }
+.text-slate-900 { color: #0f172a; }
+.text-blue-600 { color: #2563eb; }
+.text-red-600 { color: #dc2626; }
+.text-rose-600 { color: #e11d48; }
+.text-rose-700 { color: #be123c; }
+.text-sky-600 { color: #0284c7; }
+.text-amber-500 { color: #f59e0b; }
+.text-amber-700 { color: #b45309; }
+.text-emerald-600 { color: #059669; }
+.text-emerald-700 { color: #047857; }
+@media (prefers-color-scheme: dark) {
+  .dark\:text-blue-400 { color: #60a5fa; }
+  .dark\:text-red-400 { color: #f87171; }
+  .dark\:text-rose-300 { color: #fda4af; }
+  .dark\:text-rose-400 { color: #fb7185; }
+  .dark\:text-sky-400 { color: #38bdf8; }
+  .dark\:text-amber-400 { color: #fbbf24; }
+  .dark\:text-emerald-300 { color: #6ee7b7; }
+  .dark\:text-emerald-400 { color: #34d399; }
+}
+
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-black { font-weight: 900; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.uppercase { text-transform: uppercase; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.leading-tight { line-height: 1.25; }
+.leading-snug { line-height: 1.375; }
+.leading-relaxed { line-height: 1.625; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+.shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+.shadow-lg { box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.ring-2.ring-emerald-500\/40 { box-shadow: 0 0 0 3px rgba(16,185,129,0.4); }
+.opacity-45 { opacity: 0.45; }
+.opacity-50 { opacity: 0.5; }
+.opacity-90 { opacity: 0.9; }
+.scale-\[1\.03\] { transform: scale(1.03); }
+.transition-all { transition: all 0.16s ease; }
+.transition-colors { transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease; }
+.duration-500 { transition-duration: 500ms; }
+.duration-1000 { transition-duration: 1000ms; }
+
+@keyframes pulseAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+.animate-pulse { animation: pulseAnim 1.8s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+.hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+.hover\:border-\[var\(--primary\)\]\/60:hover { border-color: var(--primary); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+.hover\:opacity-95:hover { opacity: 0.95; }
+.hover\:brightness-110:hover { filter: brightness(1.1); }
+.hover\:-translate-y-0\.5:hover { transform: translateY(-2px); }
+
+@media (min-width: 640px) {
+  .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:w-20 { width: 5rem; }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:w-24 { width: 6rem; }
+  .sm\:h-24 { height: 6rem; }
+  .sm\:h-\[118px\] { height: 118px; }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .sm\:col-span-4 { grid-column: span 4 / span 4; }
+  .sm\:col-span-5 { grid-column: span 5 / span 5; }
+  .sm\:col-span-7 { grid-column: span 7 / span 7; }
+  .sm\:col-span-8 { grid-column: span 8 / span 8; }
+}
+@media (min-width: 768px) {
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+.w-9 { width: 2.25rem; }
+.h-9 { height: 2.25rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.border-b { border-bottom-width: 1px; }
+.bg-rose-500\/10 { background-color: rgba(244,63,94,0.1); }
+h3 { margin: 0; }
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+}
+
+.max-w-\[1260px\] { max-width: 1260px; }
+.min-h-\[260px\] { min-height: 260px; }
+@media (min-width: 1024px) {
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:w-44 { width: 11rem; }
+  .lg\:h-44 { height: 11rem; }
+  .lg\:py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+  .lg\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .lg\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+}
+</style>
+  <style>
+    @keyframes springPop {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(-14deg); opacity: 0; }
+      60% { transform: translate(-50%, -50%) scale(1.16) rotate(4deg); opacity: 1; }
+      82% { transform: translate(-50%, -50%) scale(0.95) rotate(-2deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+      50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.15); opacity: 0; }
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes signSnap {
+      0% { transform: scale(0.25) rotate(-14deg); opacity: 0; }
+      60% { transform: scale(1.18) rotate(4deg); opacity: 1; }
+      82% { transform: scale(0.95) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .sign-snap { animation: signSnap 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
+    .pole-sign-pop { animation: springPop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
+    .pole-q-pulse { animation: pulseGlow 1.5s infinite ease-in-out; }
+    .anim-shake { animation: shake 0.34s ease-in-out; }
+    .anim-fade { animation: fadeSlide 0.25s ease-out; }
+    .float-score { animation: floatUp 0.95s ease-out forwards; pointer-events: none; }
+    .sign-svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18)); }
+
+    /* 3D Memory Card Flip */
+    .flip-wrap { perspective: 800px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    .sign-plate {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    button, canvas { touch-action: manipulation; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 select-none">
+  <div class="max-w-[1260px] mx-auto px-3 sm:px-5 py-3 space-y-3">
+
+    <!-- Top Header Shell -->
+    <header class="flex flex-wrap items-center justify-between gap-2.5 bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-2.5 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-sm">
+          🚦
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">Trafik Macerası · 2-İ</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">32 Levha · 2-İ Sınıf Çarkı · Canlı Şehir Yolculuğu</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="hdr-score" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-bold tabular-nums">
+          ⭐ 0 Puan
+        </span>
+        <span id="hdr-mastered" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold tabular-nums text-[var(--muted-foreground)]">
+          🏅 0/32 Öğrenildi
+        </span>
+        <button id="btn-voice" onclick="toggleVoice()" title="Türkçe Sesli Anlatım" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          🗣️ Sesli
+        </button>
+        <button id="btn-music" onclick="toggleMusic()" title="Arka Plan Müziği" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          🎵 Müzik
+        </button>
+        <button id="btn-sfx" onclick="toggleSfx()" title="Ses Efektleri" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          🔊
+        </button>
+        <button id="btn-fs" onclick="toggleFullscreen()" title="Akıllı Tahta Tam Ekran" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          🖥️ Tam Ekran
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Mode Bar -->
+    <nav class="flex flex-wrap items-center gap-2" role="tablist">
+      <button id="nav-wheel" onclick="setMode('wheel')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+        🎡 2-İ Sınıf Çarkı
+      </button>
+      <button id="nav-story" onclick="setMode('story')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+        🚗 Şehir Yolculuğu
+      </button>
+      <button id="nav-arcade" onclick="setMode('arcade')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+        ⚡ Hızlı Yarış
+      </button>
+      <button id="nav-memory" onclick="setMode('memory')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+        🧩 Eşleştirme
+      </button>
+      <button id="nav-museum" onclick="setMode('museum')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+        📖 Levha Müzesi
+      </button>
+    </nav>
+
+    <!-- Main Dynamic View -->
+    <main id="app-stage"></main>
+
+  </div>
+
+<script>
+// =========================================================================
+// 1. AUTHENTIC VECTOR SVG GENERATOR FOR ALL 28 TURKISH TRAFFIC SIGNS
+// =========================================================================
+function blueSquare(inner) {
+  return `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true">
+    <rect x="6" y="6" width="108" height="108" rx="11" fill="#0055B8"/>
+    <rect x="11" y="11" width="98" height="98" rx="7.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    ${inner}
+  </svg>`;
+}
+function blueWhiteSquare(inner) {
+  return blueSquare(`<rect x="22" y="22" width="76" height="76" rx="2.5" fill="#FFFFFF"/>${inner}`);
+}
+function blueWhiteTriangle(inner) {
+  return blueSquare(`<polygon points="60,21 99,93 21,93" fill="#FFFFFF"/>${inner}`);
+}
+function redTriangle(inner) {
+  return `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true">
+    <path d="M60 12 L108 98 Q111 104 104 104 L16 104 Q9 104 12 98 Z" fill="#FFFFFF" stroke="#D91E2A" stroke-width="9" stroke-linejoin="round"/>
+    ${inner}
+  </svg>`;
+}
+function redCircle(inner, slash = null) {
+  let slashEl = '';
+  if (slash === 'tlbr') slashEl = `<line x1="25" y1="25" x2="95" y2="95" stroke="#D91E2A" stroke-width="9"/>`;
+  else if (slash === 'trbl') slashEl = `<line x1="95" y1="25" x2="25" y2="95" stroke="#D91E2A" stroke-width="9"/>`;
+  return `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true">
+    <circle cx="60" cy="60" r="50" fill="#FFFFFF" stroke="#D91E2A" stroke-width="11"/>
+    ${inner}${slashEl}
+  </svg>`;
+}
+function blueCircle(inner) {
+  return `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true">
+    <circle cx="60" cy="60" r="52" fill="#0055B8"/>
+    <circle cx="60" cy="60" r="46.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    ${inner}
+  </svg>`;
+}
+function bicycleSVG(color, cx, cy, scale = 1) {
+  // Left-facing bicycle matching official Turkish KGM signs & reference posters (handlebars left, saddle right)
+  return `<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${color}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="-18" cy="10" r="11" stroke-width="3.4"/>
+    <circle cx="18" cy="10" r="11" stroke-width="3.4"/>
+    <path d="M18,10 L4,-6 L-12,-6 L-18,10 M4,-6 L-1,10 L18,10 M-1,10 L-12,-6" stroke-width="3.1"/>
+    <path d="M9,-10 L1,-10" stroke-width="3.4"/>
+    <path d="M-12,-6 L-10,-12 L-16,-12" stroke-width="3.2"/>
+    <circle cx="-1" cy="10" r="2.2" fill="${color}" stroke="none"/>
+  </g>`;
+}
+function pedestrianSVG(color, cx, cy, scale = 1) {
+  // Crisp natural-striding official pedestrian silhouette facing left
+  return `<g transform="translate(${cx},${cy}) scale(${scale})" fill="${color}">
+    <circle cx="-1" cy="-24" r="5.6"/>
+    <path d="M-4,-17 C-7,-17 -9,-15 -10,-13 L-16,-3 C-17,-1 -15,1 -13,0 L-7,-7 L-6,2 L-13,22 C-14,24 -10,25 -9,23 L-2,6 L2,6 L9,23 C10,25 14,24 13,22 L5,1 L5,-8 L11,-1 C13,1 16,-1 14,-3 L7,-13 C6,-15 4,-17 1,-17 Z"/>
+  </g>`;
+}
+function zebraCrossingInner(yOffset = 0, scale = 1) {
+  return `<g transform="translate(60,${67 + yOffset}) scale(${scale})" fill="#111111">
+    <polygon points="-24,18 -19,18 -17,27 -27,27"/>
+    <polygon points="-13,18 -8,18 -8,27 -15,27"/>
+    <polygon points="-2,18 3,18 3,27 -2,27"/>
+    <polygon points="8,18 13,18 15,27 8,27"/>
+    <polygon points="19,18 24,18 27,27 17,27"/>
+    ${pedestrianSVG('#111111', 0, -4, 0.78)}
+  </g>`;
+}
+function schoolCrossingInner(yOffset = 0, scale = 1) {
+  return `<g transform="translate(60,${67 + yOffset}) scale(${scale})" fill="#111111">
+    <polygon points="-24,18 -19,18 -17,27 -27,27"/>
+    <polygon points="-13,18 -8,18 -8,27 -15,27"/>
+    <polygon points="-2,18 3,18 3,27 -2,27"/>
+    <polygon points="8,18 13,18 15,27 8,27"/>
+    <polygon points="19,18 24,18 27,27 17,27"/>
+    <circle cx="-7" cy="-16" r="4.2"/>
+    <path d="M-10,-11 L-3,-11 L-2,1 L3,14 L-1,15 L-5,4 L-8,4 L-12,15 L-16,14 L-11,1 Z"/>
+    <path d="M-10,-9 L-16,-1 L-13,2 L-8,-4 Z"/>
+    <rect x="-17" y="0" width="6" height="5" rx="1" transform="rotate(-15 -14 2)"/>
+    <path d="M-4,-9 L3,-4 L1,-1 L-5,-5 Z"/>
+    <circle cx="9" cy="-11" r="3.6"/>
+    <path d="M6,-6 L12,-6 L15,5 L12,5 L14,15 L10,15 L9,6 L8,15 L4,15 L6,5 L3,5 Z"/>
+    <path d="M6,-5 L1,-1 L3,2 L7,-2 Z"/>
+    <path d="M12,-5 L17,1 L15,3 L11,-2 Z"/>
+  </g>`;
+}
+function stairsPersonInner(mirror = false) {
+  const tf = mirror ? 'transform="translate(120,0) scale(-1,1)"' : '';
+  return `<g ${tf} fill="#111111"><g transform="scale(0.12)">
+    <circle cx="574.5" cy="269.8" r="29.3"/>
+    <path d="M 574,308 C 558,308 546,315.5 539.4,324 L 472.2,434.2 C 470.5,437.5 471.5,442.8 474.2,446 C 477.5,449.2 486,449.2 495.5,448.6 C 500.5,448.3 503.8,447 505.5,444.5 L 539.2,394 L 543,452.5 L 615,452.5 L 619,377 L 633.5,391.8 L 638.2,448.2 C 643.5,449.2 652,447.5 657.5,444.5 C 663,441.5 667.8,437.5 669.4,434 C 670,412 668.2,382 666,368.5 L 599.5,314 C 592.5,310.2 583.5,308 574,308 Z"/>
+    <path d="M 543,456 L 614.5,456 L 616,629.5 C 613.5,638.5 605.5,649 592,656.5 L 577.5,656.5 L 572.2,490.5 C 571.6,489.5 570.4,489.5 569.6,490.5 L 543.2,518 L 542.2,575.5 C 538.5,584 529,592.5 517,597.5 L 501.3,597.5 L 501.3,501 C 501.3,499 502.2,497.5 503.8,496 Z"/>
+    <path d="M 252,414 L 331,414 L 331,475 L 409,475 L 409,536 L 486,536 L 486,597 L 564,597 L 564,656 L 639.5,656 L 639.5,717.5 L 715,717.5 L 715,763 L 687.5,763 L 687.5,748 L 612,748 L 612,685.5 L 536.5,685.5 L 536.5,624.5 L 458.5,624.5 L 458.5,564.5 L 382,564.5 L 382,503 L 304,503 L 304,443 L 252,443 Z"/>
+  </g></g>`;
+}
+
+// =========================================================================
+// 2. ALL 28 SIGNS + REAL STORY SCENARIOS (3 CHAPTERS)
+// =========================================================================
+const SIGNS = [
+  // --- BÖLÜM 1: SABAH OKULA GİDİŞ (9 Levha — Yayalar & Bilgi) ---
+  {
+    id: 'yaya_gecidi_uyari', name: 'Yaya Geçidi (Uyarı)', groupKey: 'yaya_gecidi', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'İleride yaya geçidi olduğunu önceden haber verir; sürücüler şimdiden yavaşlamalıdır.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Sabah yola çıktık! İleride yayaların karşıya geçtiği bir nokta var. Sürücüleri ÖNCEDEN uyarmak için hangi kırmızı üçgen levhayı dikmeliyiz?',
+    successMsg: 'Süper! Sürücüler kırmızı üçgeni görünce şimdiden ayaklarını gazdan çekti!',
+    sceneSfx: 'drive',
+    svg: () => redTriangle(zebraCrossingInner(4, 0.92))
+  },
+  {
+    id: 'yaya_gecidi_bilgi', name: 'Yaya Geçidi', groupKey: 'yaya_gecidi', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Yayaların karşıdan karşıya güvenle geçebileceği yaya geçidinin tam burada olduğunu gösterir.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Tam yaya geçidine geldik ve kenarda mavi Yaya Geçidi levhası var. Bir yaya karşıya geçmek üzere! Ne yapmalıyız?',
+    actions: [
+      { text: 'Yavaşlayıp çizgiden önce durmalı ve yayaya yol vermeliyiz', ok: true },
+      { text: 'Korna çalarak yayanın beklemesini sağlamalıyız', ok: false, tip: 'Yaya geçidinde öncelik her zaman yayalarındır!' },
+      { text: 'Hızlanıp yayadan önce geçmeye çalışmalıyız', ok: false, tip: 'Bu çok tehlikeli olur, yaya geçidinde mutlaka durup yol vermeliyiz.' }
+    ],
+    successMsg: 'Harika sürücü! Aracımız durdu, yaya gülümseyerek güvenle karşıya geçti.',
+    sceneSfx: 'bell',
+    svg: () => blueWhiteTriangle(zebraCrossingInner(-2, 0.92))
+  },
+  {
+    id: 'okul_gecidi_uyari', name: 'Okul Geçidi (Uyarı)', groupKey: 'okul_gecidi', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'İleride okul bölgesi ve öğrenci geçidi olduğunu sürücülere önceden bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Okul zili çalmak üzere! İleride okul binası görünüyor. Sürücüleri "İleride öğrenciler çıkabilir!" diye uyaran levhayı yerleştir.',
+    successMsg: 'Harika! Kırmızı üçgen uyarı levhası sayesinde herkes okul bölgesinde yavaşladı.',
+    sceneSfx: 'bell',
+    svg: () => redTriangle(schoolCrossingInner(4, 0.92))
+  },
+  {
+    id: 'okul_gecidi_bilgi', name: 'Okul Geçidi', groupKey: 'okul_gecidi', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Okul önündeki öğrenci geçidinin tam burada olduğunu gösterir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Tam okul kapısının önündeyiz! Öğrencilerin çantalarıyla güvenle geçeceği noktayı gösteren mavi bilgi levhası hangisi?',
+    successMsg: 'Bravo! Öğrenciler okul geçidinden el sallayarak güvenle karşıya geçiyor.',
+    sceneSfx: 'bell',
+    svg: () => blueWhiteTriangle(schoolCrossingInner(-2, 0.92))
+  },
+  {
+    id: 'durak', name: 'Durak', groupKey: 'durak', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Otobüs ve toplu taşıma araçlarının yolcu indirip bindirdiği durak alanını belirtir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Belediye otobüsü yaklaşıyor ve yolcular bekleme kabininde sıraya girmiş! Otobüsün duracağı yeri gösteren levhayı direğe tak.',
+    successMsg: 'Tam isabet! Sarı otobüs D levhasını görüp durağa güvenle yanaştı.',
+    sceneSfx: 'horn',
+    svg: () => blueWhiteSquare(`<g transform="scale(0.12)"><path fill="#111111" fill-rule="evenodd" d="M 287.4,246.4 L 496.8,246.4 C 673.6,246.4 712.5,389.6 712.5,500 C 712.5,610.4 673.6,753.6 496.8,753.6 L 287.4,753.6 Z M 389.1,331.3 L 478.5,331.3 C 588.2,331.3 607.6,403.2 607.6,500 C 607.6,596.9 588.2,668.7 478.5,668.7 L 389.1,668.7 Z"/></g>`)
+  },
+  {
+    id: 'ust_gecit', name: 'Üst Geçit', groupKey: 'ust_gecit', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Yolun üstünden köprü ve merdivenle güvenle karşıya geçilebilen yaya üst geçidini gösterir.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Çok hızlı akan geniş bir bulvara geldik. Yol kenarında mavi Üst Geçit levhası var. Karşıya geçmek isteyen bir yaya ne yapmalı?',
+    actions: [
+      { text: 'Merdivenlerden çıkıp üst geçit köprüsünden güvenle geçmeli', ok: true },
+      { text: 'Arabaların arasından koşarak hızlıca karşıya geçmeli', ok: false, tip: 'Hızlı akan yolda araçların arasından koşmak çok tehlikelidir!' },
+      { text: 'Yolun ortasında durup el sallamalı', ok: false, tip: 'Üst geçit varken mutlaka köprüyü kullanmalıyız.' }
+    ],
+    successMsg: 'Süper karar! Yayamız köprünün üstünden güvenle karşıya geçti.',
+    sceneSfx: 'drive',
+    svg: () => blueWhiteSquare(stairsPersonInner(false))
+  },
+  {
+    id: 'alt_gecit', name: 'Alt Geçit', groupKey: 'alt_gecit', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Yolun altından merdivenle inilerek güvenle karşıya geçilen yaya alt geçidini gösterir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Şimdi de caddenin altından geçen serin bir yaya tüneli var! Merdivenle aşağı inilen alt geçidi gösteren levha hangisi?',
+    successMsg: 'Harika! Alt geçit levhası takıldı, yayalar yolun altından güvenle yürüyor.',
+    sceneSfx: 'drive',
+    svg: () => blueWhiteSquare(stairsPersonInner(true))
+  },
+  {
+    id: 'hastane', name: 'Hastane', groupKey: 'hastane', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Yakında hastane olduğunu bildirir; bu bölgede korna çalınmamalı ve dikkatli sürülmelidir.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Yol kenarında büyük beyaz H harfli Hastane levhasını gördük! Sürücü olarak nasıl davranmalıyız?',
+    actions: [
+      { text: 'Korna çalmadan, sessizce ve yavaşlayarak geçmeliyiz', ok: true },
+      { text: 'Müziği son ses açıp korna çalarak selam vermeliyiz', ok: false, tip: 'Hastanedeki hastaların dinlenmesi için gürültü yapmamalıyız.' },
+      { text: 'Acil servis kapısının tam önüne park etmeliyiz', ok: false, tip: 'Ambulansların yolu her zaman açık kalmalıdır!' }
+    ],
+    successMsg: 'Çok düşüncelisin! Sessizce ve saygıyla hastane önünden geçtik.',
+    sceneSfx: 'drive',
+    svg: () => blueSquare(`<path fill="#FFFFFF" d="M32,24 H48 V52 H72 V24 H88 V96 H72 V66 H48 V96 H32 Z"/>`)
+  },
+  {
+    id: 'mecburi_yaya', name: 'Mecburi Yaya Yolu', groupKey: 'mecburi_yaya', cat: 'Mecburi',
+    rule: 'Mavi Daire · Mecburi Yol',
+    desc: 'Sadece yayaların kullanması gereken, araçlara kapalı zorunlu yaya yolunu gösterir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Bölüm sonu! Çiçeklerle süslü bu taş yol sadece yayaların yürüyüşü için ayrıldı. Mavi yuvarlak mecburi yaya yolu levhası hangisi?',
+    successMsg: 'Bölüm 1 bitti! Yayalar kendilerine ayrılan yolda huzurla yürüyor.',
+    sceneSfx: 'bell',
+    svg: () => blueCircle(`<g fill="#FFFFFF">
+      <!-- Adult (left) holding child's hand cleanly -->
+      <circle cx="46" cy="29" r="6.2"/>
+      <path d="M40,38 C36,38 34,40 33,43 L29,61 C28.5,63.5 32,64.5 33,62 L36.5,49 L38,67 L39.5,91 C39.5,93 44.5,93 44.5,91 L46,69 L47.5,91 C47.5,93 52.5,93 52.5,91 L54,67 L55.5,49 L62.5,62 C63.5,64 66.5,62.5 65.5,60 L58,42 C57,39.5 55,38 52,38 Z"/>
+      <!-- Child (right) reaching left hand to adult -->
+      <circle cx="77" cy="51" r="4.8"/>
+      <path d="M72,58 C70,58 68.5,59 67.5,60.5 L63.5,62.5 C62,63.5 63.5,66 65.5,65 L70,63.5 L69,75 L70.5,91 C70.5,93 74.5,93 74.5,91 L76.5,77 L78.5,91 C78.5,93 82.5,93 82.5,91 L83.5,75 L82.5,64.5 L86.5,73 C87.5,75 90.5,73.5 89.5,71.5 L84,60 C83,58.5 81.5,58 80,58 Z"/>
+    </g>`)
+  },
+
+  // --- BÖLÜM 2: BÜYÜK MACERA (9 Levha — Doğa, Yağmur, Tren & Bisiklet) ---
+  {
+    id: 'isikli_isaret', name: 'Işıklı İşaret Cihazı', groupKey: 'isikli_isaret', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'İleride trafik lambalarının (kırmızı, sarı, yeşil ışık) bulunduğunu haber verir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Bölüm 2 başlıyor! İlerideki kavşakta kırmızı-sarı-yeşil trafik lambası var. Sürücüleri buna hazırlayan levha hangisi?',
+    successMsg: 'Süper! Trafik lambası yeşile döndü, yolumuz açıldı!',
+    sceneSfx: 'bell',
+    svg: () => redTriangle(`<rect x="50.5" y="42" width="19" height="48" rx="7" fill="#1F2937"/><circle cx="60" cy="52" r="6" fill="#EF4444"/><circle cx="60" cy="66" r="6" fill="#FBBF24"/><circle cx="60" cy="80" r="6" fill="#22C55E"/>`)
+  },
+  {
+    id: 'kaygan_yol', name: 'Kaygan Yol', groupKey: 'kaygan_yol', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'Yağmur, kar veya buz nedeniyle yolun kaygan olabileceğini uyarır.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Eyvah, sağanak yağmur bastırdı! Asfalt parlıyor ve lastikler kayabilir. Sürücüleri uyarmak için direğe hangi levhayı dikmeliyiz?',
+    successMsg: 'Bravo! Aracımız hızını düşürüp su birikintilerinden kaymadan geçti.',
+    sceneSfx: 'rain',
+    svg: () => redTriangle(`<g fill="#111111">
+      <g transform="translate(61,55) rotate(-10)">
+        <path d="M-12,3 L-9.5,-5 Q-8.5,-8 -5,-8 L5.5,-8 Q9,-8 10,-5 L12.5,3 Z"/>
+        <rect x="-7.5" y="-5.5" width="15" height="4.5" rx="1" fill="#FFFFFF"/>
+        <rect x="-14" y="2" width="28" height="7" rx="2"/>
+        <rect x="-11" y="8" width="5" height="4.2" rx="1"/>
+        <rect x="6" y="8" width="5" height="4.2" rx="1"/>
+      </g>
+      <!-- Authentic criss-crossing skid marks matching official T-14 Kaygan Yol -->
+      <path d="M51,68 C47,74 71,78 65,86 C62,90 52,93 43,96" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M68,67 C63,75 43,78 49,87 C52,91 64,93 74,96" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+    </g>`)
+  },
+  {
+    id: 'yol_calismasi', name: 'Yol Çalışması', groupKey: 'yol_calismasi', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'İleride yol bakım veya onarım çalışması yapıldığını haber verir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Turuncu dubalar ve kürekli bir işçi ileride yolu onarıyor! Araçların dikkatli olması için hangi levhayı koymalıyız?',
+    successMsg: 'Harika! Sürücüler şerit değiştirip çalışma alanından güvenle geçti.',
+    sceneSfx: 'work',
+    svg: () => redTriangle(`<g fill="#111111"><circle cx="52" cy="56" r="5"/><path d="M47,62 L57,62 L55,75 L61,91 L56,92 L50,79 L46,92 L41,91 L46,74 Z"/><path d="M55,65 L65,73 L63,76 L53,69 Z"/><line x1="45" y1="69" x2="71" y2="85" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M62,92 L72,77 Q74,75 76,77 L86,92 Z"/></g>`)
+  },
+  {
+    id: 'dikkat', name: 'Dikkat', groupKey: 'dikkat', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'Yolda beklenmedik bir tehlike olabileceğini bildirir; sürücüler hızını düşürüp dikkatli olmalıdır.',
+    challengeType: 'place_sign',
+    storyPrompt: 'İleride görüşü daraltan beklenmedik bir tehlike bölgesi var! Üzerinde ünlem işareti olan genel uyarı levhası hangisi?',
+    successMsg: 'Tam isabet! Dikkat levhası sayesinde herkes gözünü dört açtı.',
+    sceneSfx: 'horn',
+    svg: () => redTriangle(`<path d="M55,44 Q55,39 60,39 Q65,39 65,44 L63,74 Q62.5,77 60,77 Q57.5,77 57,74 Z" fill="#111111"/><circle cx="60" cy="88" r="5.5" fill="#111111"/>`)
+  },
+  {
+    id: 'bisiklet_gecebilir', name: 'Bisiklet Geçebilir', groupKey: 'bisiklet_gecebilir', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'Yola bisikletlilerin çıkabileceğini veya karşıya geçebileceğini sürücülere bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Park çıkışından yola bisikletli çocuklar çıkabilir! Sürücüleri "Bisiklet geçebilir!" diye uyaran kırmızı üçgen levha hangisi?',
+    successMsg: 'Harika! Arabamız yavaşladı, bisikletli arkadaşımız güvenle geçti.',
+    sceneSfx: 'bell',
+    svg: () => redTriangle(bicycleSVG('#111111', 60, 76, 0.78))
+  },
+  {
+    id: 'mecburi_bisiklet', name: 'Mecburi Bisiklet Yolu', groupKey: 'mecburi_bisiklet', cat: 'Mecburi',
+    rule: 'Mavi Daire · Mecburi Yol',
+    desc: 'Bisikletlilerin güvenle sürmesi için ayrılmış mecburi bisiklet yolunu belirtir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Yolun yanında sadece bisikletler için mavi boyalı harika bir şerit açıldı! Buranın mecburi bisiklet yolu olduğunu gösteren levha hangisi?',
+    successMsg: 'Süper! Bisikletliler artık kendilerine özel mavi yolda güvenle pedal çeviriyor.',
+    sceneSfx: 'bell',
+    svg: () => blueCircle(bicycleSVG('#FFFFFF', 60, 60, 1.15))
+  },
+  {
+    id: 'bisiklet_giremez', name: 'Bisiklet Giremez', groupKey: 'bisiklet_giremez', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Bu yola bisikletle girmenin yasak olduğunu belirtir.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Hızlı tünel girişinde kırmızı çerçeveli Bisiklet Giremez levhası var. Bisikletinle buraya geldiğinde ne yapmalısın?',
+    actions: [
+      { text: 'Bu yola girmemeli, güvenli bisiklet yolundan veya alternatif sokaktan gitmeliyim', ok: true },
+      { text: 'Kenardan hızlıca pedal çevirerek tünele dalmalıyım', ok: false, tip: 'Bisiklet girmesi yasak olan yollar bisikletliler için çok tehlikelidir!' },
+      { text: 'Bisikleti hızla araçların önüne sürmeliyim', ok: false, tip: 'Yasak levhalarına uymak hayat kurtarır.' }
+    ],
+    successMsg: 'Aferin! Bisikletli güvenli yan yola dönerek tehlikeden korundu.',
+    sceneSfx: 'horn',
+    svg: () => redCircle(bicycleSVG('#111111', 60, 60, 1.08))
+  },
+  {
+    id: 'kontrollu_demiryolu', name: 'Kontrollü Demiryolu Geçidi', groupKey: 'kontrollu_demiryolu', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'İleride bariyerli (kontrollü) bir demiryolu geçidi bulunduğunu bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Çuf çuf! İleride otomatik bariyerle kapanan bir tren geçidi var. Çit/bariyer simgeli "Kontrollü Demiryolu Geçidi" levhası hangisi?',
+    successMsg: 'Bravo! Bariyer indi, tren güvenle geçtikten sonra yol açıldı.',
+    sceneSfx: 'train',
+    svg: () => redTriangle(`<g fill="#111111"><rect x="39" y="72" width="42" height="4" rx="1"/><rect x="39" y="83" width="42" height="4" rx="1"/><polygon points="42,67 44.5,62 47,67 47,91 42,91"/><polygon points="50,67 52.5,62 55,67 55,91 50,91"/><polygon points="57.5,67 60,62 62.5,67 62.5,91 57.5,91"/><polygon points="65,67 67.5,62 70,67 70,91 65,91"/><polygon points="73,67 75.5,62 78,67 78,91 73,91"/></g>`)
+  },
+  {
+    id: 'kontrolsuz_demiryolu', name: 'Kontrolsüz Demiryolu Geçidi', groupKey: 'kontrolsuz_demiryolu', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'İleride bariyeri olmayan (kontrolsüz) bir tren yolu geçidi olduğunu uyarır.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Buharlı tren düdüğü duyuldu! Bariyersiz (Kontrolsüz) Demiryolu Geçidi levhasını gördük. Ne yapmalıyız?',
+    actions: [
+      { text: 'Mutlaka durup sağa-sola bakmalı, tren tamamen geçince devam etmeliyiz', ok: true },
+      { text: 'Tren gelmeden önce gaza basıp raylardan geçmeye çalışmalıyız', ok: false, tip: 'Trenler çok hızlıdır ve hemen duramaz! Asla trenle yarışılmaz.' },
+      { text: 'Bariyer olmadığı için hiç yavaşlamadan geçmeliyiz', ok: false, tip: 'Bariyer olmaması daha fazla dikkat gerektirir!' }
+    ],
+    successMsg: 'Mükemmel! Durup bekledik, lokomotif güvenle geçti ve Bölüm 2 tamamlandı!',
+    sceneSfx: 'train',
+    svg: () => redTriangle(`<g fill="#111111"><path d="M47,57 C47,50 54,48 59,51 C63,46 72,47 73,53 C77,53 78,57 74,59 C68,58 58,59 50,59 Z" opacity="0.9"/><rect x="44" y="61" width="6" height="12" rx="1"/><rect x="41" y="70" width="23" height="11" rx="2"/><rect x="63" y="62" width="13" height="19" rx="1.5"/><rect x="66" y="65" width="7" height="6" rx="0.8" fill="#FFFFFF"/><polygon points="41,78 35,84 41,84"/><circle cx="46" cy="85" r="4.2"/><circle cx="57" cy="85" r="4.2"/><circle cx="69" cy="85" r="4.8"/><rect x="33" y="90" width="52" height="3" rx="1"/></g>`)
+  },
+
+  // --- BÖLÜM 3: ŞEHİR MERKEZİ KURALLARI (10 Levha — Yasaklar & Trafik Akışı) ---
+  {
+    id: 'iki_yonlu_trafik', name: 'İki Yönlü Trafik', groupKey: 'iki_yonlu_trafik', cat: 'Uyarı',
+    rule: 'Kırmızı Üçgen · Tehlike Uyarı',
+    desc: 'Araçların hem gidiş hem geliş yönünde karşılıklı hareket ettiği yolu bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Bölüm 3: Şehir Merkezi! Artık karşı şeritten de arabalar geliyor. Çift yönlü trafiği bildiren iki oklu uyarı levhası hangisi?',
+    successMsg: 'Harika! Kendi şeridimizde kalarak karşıdan gelen araçla güvenle geçtik.',
+    sceneSfx: 'drive',
+    svg: () => redTriangle(`<g fill="#111111"><rect x="47" y="55" width="6" height="24"/><polygon points="41,77 59,77 50,91"/><rect x="67" y="67" width="6" height="24"/><polygon points="61,69 79,69 70,55"/></g>`)
+  },
+  {
+    id: 'azami_hiz_50', name: 'Azami Hız Sınırı 50 km', groupKey: 'azami_hiz_50', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Hız Sınırı',
+    desc: 'Araçların saatte en fazla 50 km hızla gidebileceğini belirtir.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Şehir merkezine girdik ve kenarda 50 Hız Sınırı levhası var. Hızımız şu an 70 km/s! Ne yapmalıyız?',
+    actions: [
+      { text: 'Yavaşlayıp hızımızı en fazla 50 km/s sınırına indirmeliyiz', ok: true },
+      { text: 'Yol düz olduğu için 70 km/s ile devam etmeliyiz', ok: false, tip: 'Azami hız sınırı aşılırsa tehlike anında duramayız!' },
+      { text: 'Daha da hızlanıp 90 km/s yapmalıyız', ok: false, tip: 'Şehir içinde yüksek hız çok tehlikelidir.' }
+    ],
+    successMsg: 'Bravo! Hızımız tam 50 km/s oldu, güvenli sürüş devam ediyor!',
+    sceneSfx: 'drive',
+    svg: () => redCircle(`<text x="60" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="46" letter-spacing="-1.5" fill="#111111">50</text>`)
+  },
+  {
+    id: 'kamyon_giremez', name: 'Kamyon Giremez', groupKey: 'kamyon_giremez', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Bu yola veya sokağa kamyonların girmesinin yasak olduğunu belirtir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Dar mahalle sokağına kocaman bir kamyon girmek üzere ama sığmayacak! Kamyonların girmesini yasaklayan levha hangisi?',
+    successMsg: 'Süper! Kamyon şoförü levhayı gördü ve geniş ana caddeden devam etti.',
+    sceneSfx: 'horn',
+    svg: () => redCircle(`<g fill="#111111"><rect x="47" y="42" width="43" height="25.5" rx="1.8"/><path d="M26,69.5 L26,54 L33,45.5 L44.5,45.5 L44.5,69.5 Z"/><polygon points="34,48.5 41.5,48.5 41.5,55.5 29.5,55.5" fill="#FFFFFF"/><rect x="26" y="68.5" width="64" height="3.8" rx="1"/><circle cx="37" cy="74" r="6.6"/><circle cx="37" cy="74" r="2.6" fill="#FFFFFF"/><circle cx="76" cy="74" r="6.6"/><circle cx="76" cy="74" r="2.6" fill="#FFFFFF"/></g>`)
+  },
+  {
+    id: 'yaya_giremez', name: 'Yaya Giremez', groupKey: 'yaya_giremez', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Yayaların bu yola girmesinin tehlikeli ve yasak olduğunu gösterir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Burası araçların hızla aktığı çevre yolu bağlantısı; burada yürümek çok tehlikeli! Yayaların girmesini yasaklayan levha hangisi?',
+    successMsg: 'Doğru! Yaya güvenle kaldırımlı yan sokağa yöneldi.',
+    sceneSfx: 'drive',
+    svg: () => redCircle(pedestrianSVG('#111111', 60, 62, 1.25))
+  },
+  {
+    id: 'motorlu_tasit_giremez', name: 'Motorlu Taşıt Giremez', groupKey: 'motorlu_tasit_giremez', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Otomobil ve motosiklet gibi hiçbir motorlu taşıtın giremeyeceğini belirtir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Huzurlu park yoluna ne otomobiller ne de motosikletler girebilir! İkisini birden yasaklayan kırmızı daire levha hangisi?',
+    successMsg: 'Harika! Parkın temiz havası ve sessizliği korundu.',
+    sceneSfx: 'drive',
+    svg: () => redCircle(`<g fill="#111111" transform="translate(74,45) scale(1.02)">
+      <path d="M-12,0 L-9.5,-8 Q-8.5,-10 -5,-10 L5,-10 Q8.5,-10 9.5,-8 L12,0 Z"/>
+      <rect x="-7.5" y="-7.5" width="15" height="4.8" rx="1" fill="#FFFFFF"/>
+      <rect x="-15" y="-1" width="30" height="8.8" rx="2"/>
+      <circle cx="-9.5" cy="3.2" r="2.2" fill="#FFFFFF"/>
+      <circle cx="9.5" cy="3.2" r="2.2" fill="#FFFFFF"/>
+      <rect x="-13" y="7.2" width="5" height="4.2" rx="1"/>
+      <rect x="8" y="7.2" width="5" height="4.2" rx="1"/>
+    </g>
+    <g transform="translate(46,75) scale(0.96)" fill="#111111">
+      <circle cx="-13" cy="8" r="6.8" fill="none" stroke="#111111" stroke-width="3.2"/>
+      <circle cx="13" cy="8" r="6.8" fill="none" stroke="#111111" stroke-width="3.2"/>
+      <path d="M-13,5 L-5,-2 L7,-2 L12,7 L-6,7 Z"/>
+      <path d="M-6,-2 L-9,-8 L-3,-8" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="1" cy="-9.5" r="3.4"/>
+      <path d="M-3,-5 L6,-5 L4,1.5 L-3,1.5 Z"/>
+    </g>`, 'tlbr')
+  },
+  {
+    id: 'girisi_olmayan_yol', name: 'Girişi Olmayan Yol', groupKey: 'girisi_olmayan_yol', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Tek yönlü yolun ters yönüdür; bu taraftan hiçbir araç giriş yapamaz.',
+    challengeType: 'choose_action',
+    storyPrompt: 'Tek yönlü sokağın ucunda kırmızı dolu daire içinde beyaz yatay çizgi (Girişi Olmayan Yol) levhası var! Ne yapmalıyız?',
+    actions: [
+      { text: 'Bu sokağa kesinlikle girmemeli, başka bir yoldan dolaşmalıyız', ok: true },
+      { text: 'Karşıdan araba gelmiyorsa ters yönden hızla girmeliyiz', ok: false, tip: 'Ters yöne girmek kafa kafaya çarpışma tehlikesi yaratır!' },
+      { text: 'Geri geri giderek sokağa girmeliyiz', ok: false, tip: 'Girişi olmayan yola hiçbir şekilde girilmez.' }
+    ],
+    successMsg: 'Süper! Ters yöne girmeden güvenli yoldan devam ettik.',
+    sceneSfx: 'horn',
+    svg: () => `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true"><circle cx="60" cy="60" r="53" fill="#D91E2A"/><rect x="20" y="50" width="80" height="20" rx="2.5" fill="#FFFFFF"/></svg>`
+  },
+  {
+    id: 'sola_donus_yapilmaz', name: 'Sola Dönüş Yapılmaz', groupKey: 'sola_donus_yapilmaz', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Bu kavşakta araçların sola dönmesinin yasak olduğunu bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Bu işlek kavşakta sola dönmek karşı trafiği kilitliyor! Sürücülere sola dönüşün yasak olduğunu gösteren levhayı tak.',
+    successMsg: 'Tam isabet! Trafik tıkanmadan düz ve sağa güvenle akıyor.',
+    sceneSfx: 'drive',
+    svg: () => redCircle(`<path d="M68,87 L68,58 Q68,48 56,48 L45,48" fill="none" stroke="#111111" stroke-width="10"/><polygon points="48,35 28,48 48,61" fill="#111111"/>`, 'trbl')
+  },
+  {
+    id: 'park_edilmez', name: 'Park Edilmez', groupKey: 'park_edilmez', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Bu alana araç park edilmesinin yasak olduğunu gösterir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'İtfaiye musluğunun ve garaj kapısının önüne araba park edilmemeli! Üzeri çizili P harfli yasak levhası hangisi?',
+    successMsg: 'Harika! Kapı önü açık kaldı, araçlar otoparka yöneldi.',
+    sceneSfx: 'drive',
+    svg: () => redCircle(`<path fill="#111111" fill-rule="evenodd" d="M42,32 H65 C79,32 85,40 85,51 C85,62 79,70 65,70 H54 V89 H42 Z M54,42 V60 H63 C70,60 73,56 73,51 C73,46 70,42 63,42 Z"/>`, 'tlbr')
+  },
+  {
+    id: 'duraklama_park_yasak', name: 'Duraklama-Park Etmek Yasaktır', groupKey: 'duraklama_park_yasak', cat: 'Yasak',
+    rule: 'Kırmızı-Mavi Daire · Yasaklama',
+    desc: 'Bu alanda kısa süreli duraklama yapmak da park etmek de tamamen yasaktır.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Köprü çıkışındaki bu dar noktada 1 dakika bile durmak trafiği tehlikeye sokar! Hem duraklama hem parkı yasaklayan çarpılı levha hangisi?',
+    successMsg: 'Süper! Kırmızı çarpılı mavi levha sayesinde yol hep açık kalıyor.',
+    sceneSfx: 'horn',
+    svg: () => `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#0055B8" stroke="#D91E2A" stroke-width="11"/><line x1="25" y1="25" x2="95" y2="95" stroke="#FFFFFF" stroke-width="12.5"/><line x1="95" y1="25" x2="25" y2="95" stroke="#FFFFFF" stroke-width="12.5"/><line x1="24" y1="24" x2="96" y2="96" stroke="#D91E2A" stroke-width="9.5"/><line x1="96" y1="24" x2="24" y2="96" stroke="#D91E2A" stroke-width="9.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#D91E2A" stroke-width="11"/></svg>`
+  },
+  {
+    id: 'tasit_trafigine_kapali', name: 'Taşıt Trafiğine Kapalı Yol', groupKey: 'tasit_trafigine_kapali', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Bu yol her türlü taşıt trafiğine tamamen kapalıdır; sadece yayalar yürüyebilir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Son durak! Kafeler ve şemsiyelerle dolu bu caddede sadece yayalar geziyor, hiçbir taşıt giremez! İçi tamamen beyaz, kenarı kırmızı daire levha hangisi?',
+    successMsg: 'MÜKEMMEL! Tüm şehri güvenle dolaştın, gerçek bir Trafik Kahramanısın! 🏆',
+    sceneSfx: 'bell',
+    svg: () => redCircle('')
+  },
+
+  // --- 4 EK LEVHA (30 Tabelalık 2-İ Görev Dağılımı Afişinden!) ---
+  {
+    id: 'dur', name: 'Dur', groupKey: 'dur', cat: 'Yasak',
+    rule: 'Kırmızı Sekizgen · Trafik Tanzim',
+    desc: 'Kavşak veya geçit öncesinde aracın mutlaka tam olarak durması ve yol kontrol edilmeden geçilmemesi gerektiğini bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Kavşağa geldik, önce mutlaka tamamen durup yolu kontrol etmeliyiz! Kırmızı sekizgen DUR levhası hangisi?',
+    successMsg: 'Harika! Tam olarak durduk, yolu kontrol edip güvenle geçtik.',
+    sceneSfx: 'horn',
+    svg: () => `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true">
+      <polygon points="39,8 81,8 112,39 112,81 81,112 39,112 8,81 8,39" fill="#D91E2A"/>
+      <polygon points="41.5,13 78.5,13 107,41.5 107,78.5 78.5,107 41.5,107 13,78.5 13,41.5" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+      <text x="60" y="72.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="35" letter-spacing="1" fill="#FFFFFF">DUR</text>
+    </svg>`
+  },
+  {
+    id: 'yol_ver', name: 'Yol Ver', groupKey: 'yol_ver', cat: 'Yasak',
+    rule: 'Ters Kırmızı Üçgen · Trafik Tanzim',
+    desc: 'Tali yoldan ana yola çıkarken ana yoldaki araçlara ilk geçiş hakkının verilmesi gerektiğini bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Ana yola bağlanıyoruz, ana yoldaki araçlara öncelik vermeliyiz! Ters duran kırmızı üçgen Yol Ver levhası hangisi?',
+    successMsg: 'Süper! Ana yoldaki araçlara güvenle yol verdik.',
+    sceneSfx: 'drive',
+    svg: () => `<svg viewBox="0 0 120 120" class="sign-svg" aria-hidden="true">
+      <path d="M16 16 L104 16 Q111 16 108 22 L60 108 L12 22 Q9 16 16 16 Z" fill="#FFFFFF" stroke="#D91E2A" stroke-width="10" stroke-linejoin="round"/>
+    </svg>`
+  },
+  {
+    id: 'park_yeri', name: 'Park Yeri', groupKey: 'park_yeri', cat: 'Bilgi',
+    rule: 'Mavi Kare · Bilgi İşareti',
+    desc: 'Araçların kurallara uygun ve güvenli biçimde park edebileceği otopark alanını gösterir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Arabamızı güvenle bırakabileceğimiz otopark alanına geldik! Mavi kare içinde beyaz P harfli Park Yeri levhası hangisi?',
+    successMsg: 'Harika! Arabamızı düzenli biçimde park yerine bıraktık.',
+    sceneSfx: 'bell',
+    svg: () => blueSquare(`<path fill="#FFFFFF" fill-rule="evenodd" d="M36,24 H67 C84,24 91,34 91,48 C91,62 84,72 67,72 H52 V96 H36 Z M52,37 V59 H65 C73,59 76,55 76,48 C76,41 73,37 65,37 Z"/>`)
+  },
+  {
+    id: 'u_donusu_yapilmaz', name: 'U Dönüşü Yapılmaz', groupKey: 'u_donusu_yapilmaz', cat: 'Yasak',
+    rule: 'Kırmızı Daire · Yasaklama',
+    desc: 'Bu yol veya kavşakta geriye doğru U dönüşü yapmanın yasak olduğunu bildirir.',
+    challengeType: 'place_sign',
+    storyPrompt: 'Bu yoğun caddede geriye doğru U dönüşü yapmak yasak! Üzeri çizili U oku bulunan levha hangisi?',
+    successMsg: 'Doğru! U dönüşü yapmadan ilerideki güvenli kavşaktan döndük.',
+    sceneSfx: 'horn',
+    svg: () => redCircle(`
+      <path d="M74,87 L74,52 C74,39 46,39 46,52 L46,69" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="butt"/>
+      <polygon points="34,66 58,66 46,85" fill="#111111"/>
+    `, 'tlbr')
+  }
+];
+
+const SIGN_BY_ID = Object.fromEntries(SIGNS.map(s => [s.id, s]));
+
+const CHAPTERS = [
+  {
+    id: 0,
+    title: 'Bölüm 1: Sabah Okula Gidiş',
+    subtitle: 'Yaya geçitleri, okul yolu ve mavi bilgi levhaları',
+    theme: 'morning',
+    icon: '🌤️',
+    signIds: ['yaya_gecidi_uyari','yaya_gecidi_bilgi','okul_gecidi_uyari','okul_gecidi_bilgi','durak','ust_gecit','alt_gecit','hastane','mecburi_yaya']
+  },
+  {
+    id: 1,
+    title: 'Bölüm 2: Büyük Macera',
+    subtitle: 'Yağmur, yol çalışması, bisiklet ve tren geçitleri',
+    theme: 'rainy',
+    icon: '🌦️',
+    signIds: ['isikli_isaret','kaygan_yol','yol_calismasi','dikkat','bisiklet_gecebilir','mecburi_bisiklet','bisiklet_giremez','kontrollu_demiryolu','kontrolsuz_demiryolu']
+  },
+  {
+    id: 2,
+    title: 'Bölüm 3: Şehir Merkezi',
+    subtitle: 'Hız sınırı, dönüş ve park yasakları',
+    theme: 'sunset',
+    icon: '🌇',
+    signIds: ['iki_yonlu_trafik','azami_hiz_50','kamyon_giremez','yaya_giremez','motorlu_tasit_giremez','girisi_olmayan_yol','sola_donus_yapilmaz','park_edilmez','duraklama_park_yasak','tasit_trafigine_kapali']
+  }
+];
+
+// =========================================================================
+// 3. PROCEDURAL WEB AUDIO SFX + MARIMBA BGM + TURKISH VOICE NARRATOR
+// =========================================================================
+let sfxOn = true;
+let musicOn = false;
+let voiceOn = true;
+let audioCtx = null;
+let bgmTimer = null;
+let bgmStep = 0;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playNote(freq, startOffset, duration, type = 'triangle', vol = 0.08) {
+  if (!sfxOn) return;
+  try {
+    const ctx = ensureAudio();
+    const t = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + duration + 0.02);
+  } catch (e) {}
+}
+
+function playNoise(duration, filterFreq, vol = 0.04) {
+  if (!sfxOn) return;
+  try {
+    const ctx = ensureAudio();
+    const len = Math.floor(ctx.sampleRate * duration);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = filterFreq;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  } catch (e) {}
+}
+
+const SFX = {
+  correct() {
+    playNote(523.25, 0, 0.14, 'triangle', 0.11);
+    playNote(659.25, 0.08, 0.14, 'triangle', 0.11);
+    playNote(783.99, 0.16, 0.22, 'triangle', 0.12);
+    playNote(1046.5, 0.24, 0.3, 'sine', 0.09);
+  },
+  wrong() {
+    playNote(260, 0, 0.12, 'sawtooth', 0.055);
+    playNote(195, 0.1, 0.2, 'sawtooth', 0.055);
+  },
+  flip() { playNote(520, 0, 0.06, 'sine', 0.06); },
+  tick() { playNote(880, 0, 0.028, 'triangle', 0.055); },
+  drive() {
+    playNote(92, 0, 0.22, 'triangle', 0.05);
+    playNote(116, 0.14, 0.24, 'triangle', 0.05);
+  },
+  horn() {
+    playNote(370, 0, 0.11, 'sawtooth', 0.045);
+    playNote(466, 0, 0.11, 'sawtooth', 0.045);
+    playNote(370, 0.15, 0.14, 'sawtooth', 0.045);
+    playNote(466, 0.15, 0.14, 'sawtooth', 0.045);
+  },
+  bell() {
+    playNote(1318.5, 0, 0.18, 'sine', 0.07);
+    playNote(1760, 0.09, 0.28, 'sine', 0.06);
+  },
+  train() {
+    playNote(349.2, 0, 0.45, 'triangle', 0.07);
+    playNote(440, 0, 0.45, 'triangle', 0.06);
+    playNote(523.25, 0, 0.45, 'triangle', 0.05);
+    playNoise(0.35, 900, 0.03);
+  },
+  rain() { playNoise(0.65, 1600, 0.035); },
+  work() {
+    playNote(160, 0, 0.08, 'square', 0.04);
+    playNote(140, 0.14, 0.08, 'square', 0.04);
+  },
+  win() {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playNote(f, i * 0.09, 0.28, 'triangle', 0.11));
+  }
+};
+
+// Gentle procedural kalimba BGM
+const BGM_MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 523.25];
+function startMusic() {
+  stopMusic();
+  bgmTimer = setInterval(() => {
+    if (!musicOn) return;
+    try {
+      const ctx = ensureAudio();
+      const f = BGM_MELODY[bgmStep % BGM_MELODY.length];
+      bgmStep++;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.025, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 0.34);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.36);
+    } catch (e) {}
+  }, 380);
+}
+function stopMusic() {
+  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+}
+
+function speakTR(text) {
+  if (!voiceOn || typeof window.speechSynthesis === 'undefined') return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'tr-TR';
+    u.rate = 1.02;
+    u.pitch = 1.05;
+    const voices = window.speechSynthesis.getVoices();
+    const trVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('tr'));
+    if (trVoice) u.voice = trVoice;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function updateAudioButtons() {
+  const bV = document.getElementById('btn-voice');
+  const bM = document.getElementById('btn-music');
+  const bS = document.getElementById('btn-sfx');
+  bV.textContent = voiceOn ? '🗣️ Sesli' : '🗣️ Kapalı';
+  bV.style.opacity = voiceOn ? '1' : '0.6';
+  bM.textContent = musicOn ? '🎵 Müzik Açık' : '🎵 Müzik';
+  bM.style.opacity = musicOn ? '1' : '0.7';
+  bS.textContent = sfxOn ? '🔊' : '🔇';
+}
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  if (!voiceOn && window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+  updateAudioButtons();
+}
+function toggleMusic() {
+  musicOn = !musicOn;
+  if (musicOn) startMusic(); else stopMusic();
+  updateAudioButtons();
+}
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  updateAudioButtons();
+}
+function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen && document.exitFullscreen();
+    }
+  } catch (e) {}
+}
+document.addEventListener && document.addEventListener('fullscreenchange', () => {
+  const b = document.getElementById('btn-fs');
+  if (b) b.textContent = document.fullscreenElement ? '⛶ Küçült' : '🖥️ Tam Ekran';
+});
+
+// =========================================================================
+// 4. PERSISTENT PROGRESS & UTILITIES
+// =========================================================================
+let save = { score: 0, mastered: [], chapterStars: [0, 0, 0], arcadeBest: 0 };
+try {
+  const raw = localStorage.getItem('trafik_macerasi_v2');
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    save = { ...save, ...parsed };
+  }
+} catch (e) {}
+
+function persistSave() {
+  try { localStorage.setItem('trafik_macerasi_v2', JSON.stringify(save)); } catch (e) {}
+  document.getElementById('hdr-score').textContent = `⭐ ${save.score} Puan`;
+  document.getElementById('hdr-mastered').textContent = `🏅 ${save.mastered.length}/${SIGNS.length} Öğrenildi`;
+}
+function markMastered(signId, pts = 0) {
+  if (pts) save.score += pts;
+  if (signId && !save.mastered.includes(signId)) save.mastered.push(signId);
+  persistSave();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pickDistractors(correctSign, count = 4) {
+  const others = SIGNS.filter(s => s.id !== correctSign.id && s.groupKey !== correctSign.groupKey);
+  const sameCat = shuffle(others.filter(s => s.cat === correctSign.cat));
+  const diffCat = shuffle(others.filter(s => s.cat !== correctSign.cat));
+  const picked = [];
+  const used = new Set([correctSign.groupKey]);
+  for (const s of [...sameCat.slice(0, 2), ...diffCat, ...sameCat.slice(2)]) {
+    if (picked.length >= count - 1) break;
+    if (!used.has(s.groupKey)) { used.add(s.groupKey); picked.push(s); }
+  }
+  return shuffle([correctSign, ...picked]);
+}
+function catBadgeCls(cat) {
+  if (cat === 'Bilgi') return 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30';
+  if (cat === 'Uyarı') return 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30';
+  if (cat === 'Yasak') return 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
+  return 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30';
+}
+
+// =========================================================================
+// 5. 60 FPS TRUE WORLD-SPACE CONTINUOUS ROAD ENGINE (STOP-TO-STOP DRIVING)
+// =========================================================================
+let rafId = null;
+const CANVAS_W = 880;
+const CANVAS_H = 262;
+const STOP_SPACING = 960;
+const FIRST_STOP_X = 720;
+const CAR_SCREEN_X = 205;
+const PARK_BEFORE_STOP = 265; // car stops 265px before stop center -> stop center sits at screenX = 470
+const POLE_OFFSET = 215;      // pole stands 215px past stop center -> screenX = 685 (77.8%)
+
+const world = {
+  t: 0,
+  theme: 'morning',
+  carWorldX: 0,
+  targetCarX: 0,
+  carSpeed: 0,
+  cameraX: -CAR_SCREEN_X,
+  stops: [],       // [{ idx, signId, worldX, solved, solvedAt, passed, passedAt }]
+  scenery: [],     // deterministic trees, houses, streetlamps that never collide with stops
+  cameos: [],      // Süper Ayı & Minecraft-style blocky friends waving on the grass!
+  finishWorldX: 0,
+  driving: false,
+  finishing: false,
+  onArrive: null,
+  wrongAt: -10,
+  happyAt: -10,
+  particles: [],   // world-space confetti { wx, y, vx, vy, size, color, life }
+  exhaust: [],     // world-space gentle exhaust puffs { wx, y, vx, vy, r, life }
+  raindrops: Array.from({ length: 56 }, () => ({ x: Math.random() * CANVAS_W, y: Math.random() * CANVAS_H, l: 10 + Math.random() * 12, v: 5.5 + Math.random() * 4 }))
+};
+
+function buildChapterWorld(ch) {
+  world.theme = ch.theme;
+  world.stops = ch.signIds.map((signId, idx) => ({
+    idx,
+    signId,
+    worldX: FIRST_STOP_X + idx * STOP_SPACING,
+    solved: false,
+    solvedAt: -10,
+    passed: false,
+    passedAt: -10
+  }));
+  world.finishWorldX = FIRST_STOP_X + ch.signIds.length * STOP_SPACING - 320;
+  world.carWorldX = FIRST_STOP_X - PARK_BEFORE_STOP - 440; // roll smoothly into Stop 0
+  world.targetCarX = FIRST_STOP_X - PARK_BEFORE_STOP;
+  world.cameraX = world.carWorldX - CAR_SCREEN_X;
+  world.carSpeed = 0;
+  world.driving = true;
+  world.finishing = false;
+  world.particles = [];
+  world.exhaust = [];
+  world.wrongAt = -10;
+  world.happyAt = -10;
+
+  // Place cheerful cameos (Süper Ayı & Minecraft-style blocky friends) waving on the grass!
+  const cameoSpecs = [
+    // Chapter 0
+    [
+      { stopIdx: 0, offset: -185, kind: 'super_bear' },
+      { stopIdx: 2, offset: 430,  kind: 'mc_steve' },
+      { stopIdx: 4, offset: -185, kind: 'mc_creeper' },
+      { stopIdx: 7, offset: -185, kind: 'super_bear' }
+    ],
+    // Chapter 1
+    [
+      { stopIdx: 0, offset: -185, kind: 'mc_steve' },
+      { stopIdx: 3, offset: -185, kind: 'super_bear' },
+      { stopIdx: 5, offset: 430,  kind: 'mc_alex' },
+      { stopIdx: 7, offset: -185, kind: 'mc_creeper' }
+    ],
+    // Chapter 2
+    [
+      { stopIdx: 1, offset: -185, kind: 'super_bear' },
+      { stopIdx: 4, offset: -185, kind: 'mc_alex' },
+      { stopIdx: 6, offset: 430,  kind: 'mc_steve' },
+      { stopIdx: 9, offset: -205, kind: 'super_bear' },
+      { stopIdx: 9, offset: -158, kind: 'mc_creeper' }
+    ]
+  ];
+  world.cameos = (cameoSpecs[ch.id] || []).map((c, i) => ({
+    wx: world.stops[Math.min(c.stopIdx, world.stops.length - 1)].worldX + c.offset,
+    kind: c.kind,
+    phase: i * 1.4
+  }));
+
+  // Generate collision-free roadside buildings, trees & streetlamps in true worldX
+  world.scenery = [];
+  const bColors = ch.theme === 'sunset'
+    ? ['#fed7aa', '#fdba74', '#e2e8f0', '#fecdd3', '#fde68a']
+    : ['#f8fafc', '#fef9c3', '#e0e7ff', '#fce7f3', '#dcfce7'];
+  let idx = 0;
+  for (let wx = -260; wx <= world.finishWorldX + 700; wx += 135) {
+    idx++;
+    const nearStop = world.stops.some(s => Math.abs(wx - s.worldX) < 255 || Math.abs(wx - (s.worldX + POLE_OFFSET)) < 110);
+    const nearFinish = Math.abs(wx - world.finishWorldX) < 160;
+    const nearCameo = world.cameos.some(c => Math.abs(wx - c.wx) < 62);
+    if (nearStop || nearFinish || nearCameo) {
+      continue;
+    }
+    const kind = idx % 3 === 0 ? 'tree' : (idx % 3 === 1 ? 'house' : 'lamp_tree');
+    world.scenery.push({
+      wx,
+      kind,
+      h: 44 + ((idx * 19) % 28),
+      w: 52 + ((idx * 13) % 18),
+      color: bColors[idx % bColors.length],
+      roof: idx % 2 === 0 ? '#ef4444' : '#3b82f6'
+    });
+  }
+}
+
+function spawnWorldConfetti(wx, y, count = 34) {
+  const colors = ['#facc15', '#22c55e', '#3b82f6', '#ef4444', '#a855f7', '#fb923c'];
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const spd = 2 + Math.random() * 5.2;
+    world.particles.push({
+      wx, y,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd - 2.8,
+      size: 4 + Math.random() * 4,
+      color: colors[i % colors.length],
+      life: 1
+    });
+  }
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h);
+  ctx.fill();
+}
+
+const CAR_PALETTES = {
+  '#ef4444': { top: '#fb7185', mid: '#ef4444', dark: '#b91c1c', trim: '#fecdd3' },
+  '#3b82f6': { top: '#60a5fa', mid: '#2563eb', dark: '#1d4ed8', trim: '#bfdbfe' },
+  '#10b981': { top: '#34d399', mid: '#10b981', dark: '#047857', trim: '#a7f3d0' },
+  '#6366f1': { top: '#818cf8', mid: '#4f46e5', dark: '#3730a3', trim: '#c7d2fe' }
+};
+
+function drawCuteCar(ctx, x, y, color = '#ef4444', scale = 1, dir = 1, wobble = 0, speed = 0, wheelRot = 0, braking = false, label = '') {
+  const pal = CAR_PALETTES[color] || { top: color, mid: color, dark: color, trim: '#ffffff' };
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir * scale, scale);
+  if (wobble) ctx.rotate(Math.sin(world.t * 11) * wobble);
+  const bounce = speed > 0.3 ? Math.sin(world.t * 18) * 1.3 : Math.sin(world.t * 2.8) * 0.3;
+  ctx.translate(0, bounce);
+
+  // Soft ground shadow
+  ctx.fillStyle = 'rgba(15,23,42,0.26)';
+  ctx.beginPath();
+  ctx.ellipse(2, 21, 56, 7.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Warm forward headlight beam cone (clearly shows direction of travel!)
+  const beam = ctx.createLinearGradient(54, -2, 108, -2);
+  beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+  beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(53, -5);
+  ctx.lineTo(106, -15);
+  ctx.lineTo(106, 13);
+  ctx.lineTo(53, 3);
+  ctx.closePath();
+  ctx.fill();
+
+  // Chrome exhaust pipe at the rear (-X)
+  ctx.fillStyle = '#94a3b8';
+  drawRoundedRect(ctx, -57, 9, 8, 4, 2);
+
+  // Optional Roof Class Sign ("2-İ") perched cleanly ONLY on top of our car!
+  if (label) {
+    // Roof mounting feet
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(-19, -35, 3, 5);
+    ctx.fillRect(-3, -35, 3, 5);
+    // Compact bright sunny roof board
+    ctx.fillStyle = '#facc15';
+    drawRoundedRect(ctx, -29, -50, 38, 16, 5);
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(-29, -50, 38, 16, 5) : ctx.rect(-29, -50, 38, 16);
+    ctx.stroke();
+    // Crisp bold "2-İ" text
+    ctx.save();
+    ctx.translate(-10, -38.5);
+    if (dir < 0) ctx.scale(-1, 1);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '900 11.5px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, 0, 0);
+    ctx.restore();
+  }
+
+  // Glossy vertical paint gradient
+  const bodyGrad = ctx.createLinearGradient(0, -32, 0, 16);
+  bodyGrad.addColorStop(0, pal.top);
+  bodyGrad.addColorStop(0.55, pal.mid);
+  bodyGrad.addColorStop(1, pal.dark);
+
+  // Sleek forward-facing cabin + rear spoiler + long sloping front hood (+X is unmistakably FRONT!)
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath();
+  ctx.moveTo(-51, 14);
+  ctx.lineTo(-53, 1);
+  ctx.quadraticCurveTo(-53, -10, -44, -12);
+  // Small sporty rear spoiler lip at back
+  ctx.lineTo(-47, -15);
+  ctx.lineTo(-39, -15);
+  // Steep rear C-pillar rising to roof
+  ctx.quadraticCurveTo(-34, -31, -24, -32);
+  ctx.lineTo(1, -32);
+  // Long aerodynamic forward-sloping windshield!
+  ctx.quadraticCurveTo(10, -32, 23, -12);
+  // Distinct forward engine hood sloping down to the nose!
+  ctx.lineTo(44, -10);
+  ctx.quadraticCurveTo(55, -8, 56, 3);
+  ctx.lineTo(55, 14);
+  ctx.closePath();
+  ctx.fill();
+
+  // Subtle body outline for crisp cartoon polish
+  ctx.strokeStyle = 'rgba(15,23,42,0.22)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // Glossy specular shine stripe along upper hood & beltline
+  ctx.fillStyle = 'rgba(255,255,255,0.28)';
+  ctx.beginPath();
+  ctx.moveTo(-43, -9);
+  ctx.lineTo(45, -7);
+  ctx.quadraticCurveTo(51, -6, 51, -4);
+  ctx.lineTo(-44, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  // Sporty side accent stripe & door seam
+  ctx.fillStyle = pal.trim;
+  ctx.globalAlpha = 0.7;
+  drawRoundedRect(ctx, -45, 2, 92, 3, 1.5);
+  ctx.globalAlpha = 1;
+
+  // Clean door seam & silver door handle on all cars
+  ctx.strokeStyle = 'rgba(15,23,42,0.25)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(-6, -11); ctx.lineTo(-6, 12); ctx.stroke();
+  ctx.fillStyle = '#e2e8f0';
+  drawRoundedRect(ctx, -3, -6, 7, 2.5, 1);
+
+  // Front & Rear Windows (sky-glass gradient)
+  const glassGrad = ctx.createLinearGradient(0, -29, 0, -12);
+  glassGrad.addColorStop(0, '#bae6fd');
+  glassGrad.addColorStop(1, '#e0f2fe');
+
+  // Rear side window
+  ctx.fillStyle = glassGrad;
+  ctx.beginPath();
+  ctx.moveTo(-34, -12);
+  ctx.quadraticCurveTo(-30, -27, -22, -28);
+  ctx.lineTo(-10, -28);
+  ctx.lineTo(-10, -12);
+  ctx.closePath();
+  ctx.fill();
+
+  // Front driver window & sloped windshield
+  ctx.beginPath();
+  ctx.moveTo(-5, -28);
+  ctx.lineTo(1, -28);
+  ctx.quadraticCurveTo(8, -28, 19, -12);
+  ctx.lineTo(-5, -12);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cute Driver facing RIGHT behind steering wheel!
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath(); ctx.arc(2, -19, 4.6, 0, Math.PI * 2); ctx.fill();
+  // Driver hair cap
+  ctx.fillStyle = '#78350f';
+  ctx.beginPath(); ctx.arc(1.2, -20.5, 4.5, Math.PI * 0.9, Math.PI * 2.05); ctx.fill();
+  // Driver eye looking forward (+X)
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(4.2, -19.2, 0.9, 0, Math.PI * 2); ctx.fill();
+  // Tilted steering wheel in front of driver
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(11, -18); ctx.lineTo(14.5, -12.5); ctx.stroke();
+
+  // Cute classmate in rear window on our 2-İ Sınıfı car!
+  if (label) {
+    ctx.fillStyle = '#fde68a';
+    ctx.beginPath(); ctx.arc(-21, -19, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(-21.6, -20.4, 4.1, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(-19.2, -19.2, 0.85, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Diagonal white glass reflection streaks
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath(); ctx.moveTo(-26, -27); ctx.lineTo(-21, -27); ctx.lineTo(-28, -12); ctx.lineTo(-32, -12); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, -27); ctx.lineTo(5, -27); ctx.lineTo(-2, -12); ctx.lineTo(-6, -12); ctx.closePath(); ctx.fill();
+
+  // Front side mirror right at windshield base (+X)
+  ctx.fillStyle = pal.dark;
+  drawRoundedRect(ctx, 18, -15, 6, 4.5, 2);
+
+  // Front Headlight + Radiator Grille (+X = FRONT)
+  ctx.fillStyle = '#fef9c3';
+  drawRoundedRect(ctx, 46, -6, 9, 6.5, 3);
+  ctx.fillStyle = '#ffffff';
+  drawRoundedRect(ctx, 49, -5, 4, 2.5, 1);
+  // Front Grille
+  ctx.fillStyle = '#1e293b';
+  drawRoundedRect(ctx, 51, 2, 5, 6, 1.5);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(52, 4, 3.5, 1.4);
+
+  // Rear Taillight (-X = REAR, glows red when braking/parked!)
+  if (braking) {
+    ctx.fillStyle = 'rgba(255, 31, 64, 0.42)';
+    ctx.beginPath(); ctx.arc(-53, -2, 11, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = braking ? '#ff1f40' : '#991b1b';
+  drawRoundedRect(ctx, -53, -6, 6, 8, 2);
+  ctx.fillStyle = '#fb923c';
+  ctx.fillRect(-53, -1, 4, 2.5);
+
+  // Chrome Front & Rear Bumpers + Rocker Trim
+  ctx.fillStyle = '#cbd5e1';
+  drawRoundedRect(ctx, -55, 8, 7, 5, 2);
+  drawRoundedRect(ctx, 49, 8, 9, 5, 2);
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(-19, 13, 39, 2.5);
+
+  // Recessed Wheel Wells + Detailed 5-Spoke Rotating Alloy Wheels
+  [-31, 33].forEach(wx => {
+    // Dark wheel arch
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(wx, 14, 13.5, Math.PI, 0); ctx.fill();
+    // Rubber tire
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(wx, 15, 11.2, 0, Math.PI * 2); ctx.fill();
+    // Tire sidewall ring
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(wx, 15, 8.6, 0, Math.PI * 2); ctx.stroke();
+    // Metallic alloy rim
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath(); ctx.arc(wx, 15, 6.6, 0, Math.PI * 2); ctx.fill();
+    // 5 rotating spokes
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+    for (let s = 0; s < 5; s++) {
+      const a = wheelRot + (s * Math.PI * 2) / 5;
+      ctx.beginPath();
+      ctx.moveTo(wx, 15);
+      ctx.lineTo(wx + Math.cos(a) * 5.6, 15 + Math.sin(a) * 5.6);
+      ctx.stroke();
+    }
+    // Center hubcap
+    ctx.fillStyle = pal.mid;
+    ctx.beginPath(); ctx.arc(wx, 15, 2.2, 0, Math.PI * 2); ctx.fill();
+  });
+
+  ctx.restore();
+}
+
+function drawWalker(ctx, x, y, shirt = '#3b82f6', scale = 1, walkPhase = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  const swing = Math.sin(walkPhase) * 6;
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(-swing, 8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(swing, 8); ctx.stroke();
+  ctx.fillStyle = shirt;
+  drawRoundedRect(ctx, -5, -21, 10, 16, 4);
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath(); ctx.arc(0, -27, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawCyclist(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.arc(-12, 4, 7.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(12, 4, 7.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(-12, 4); ctx.lineTo(-2, -6); ctx.lineTo(8, -6); ctx.lineTo(12, 4); ctx.moveTo(-2, -6); ctx.lineTo(1, 4); ctx.stroke();
+  ctx.fillStyle = '#f97316';
+  drawRoundedRect(ctx, -6, -18, 9, 12, 4);
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath(); ctx.arc(-1, -23, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath(); ctx.arc(-1, -24.5, 5, Math.PI, 0); ctx.fill();
+  ctx.restore();
+}
+
+// Cheerful cameo friends (Süper Ayı & Minecraft-style blocky characters) waving on the grass!
+function drawCameoCharacter(ctx, cameo, sx) {
+  const t = world.t;
+  const excited = (t - world.happyAt < 1.5);
+  const hop = Math.abs(Math.sin(t * (excited ? 9 : 3.2) + cameo.phase)) * (excited ? 9 : 3.2);
+  const wave = Math.sin(t * 8.5 + cameo.phase) * 0.42;
+  const y = 154 - hop;
+
+  ctx.save();
+  ctx.translate(sx, y);
+
+  // Soft grass shadow
+  ctx.fillStyle = 'rgba(21, 128, 61, 0.36)';
+  ctx.beginPath();
+  ctx.ellipse(0, 154 - y + 1, 13, 3.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (cameo.kind === 'super_bear') {
+    // --- SÜPER AYI (Superhero Bear with fluttering red cape, mask & star!) ---
+    const flutter = Math.sin(t * 7 + cameo.phase) * 4;
+    // Flowing Red Cape behind bear
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath();
+    ctx.moveTo(-7, -23);
+    ctx.lineTo(-22, -4 + flutter * 0.5);
+    ctx.quadraticCurveTo(-12, 0 + flutter, -4, -3);
+    ctx.lineTo(5, -23);
+    ctx.closePath();
+    ctx.fill();
+
+    // Bear legs
+    ctx.fillStyle = '#92400e';
+    drawRoundedRect(ctx, -8, -8, 6, 9, 3);
+    drawRoundedRect(ctx, 2, -8, 6, 9, 3);
+
+    // Blue superhero suit torso + golden chest emblem
+    ctx.fillStyle = '#2563eb';
+    drawRoundedRect(ctx, -10, -24, 20, 18, 7);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.moveTo(0, -20); ctx.lineTo(4, -15); ctx.lineTo(0, -10); ctx.lineTo(-4, -15); ctx.closePath();
+    ctx.fill();
+    // Red belt
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(-9, -10, 18, 3);
+
+    // Left resting paw
+    ctx.fillStyle = '#92400e';
+    drawRoundedRect(ctx, -14, -21, 5, 11, 2.5);
+
+    // Right WAVING paw!
+    ctx.save();
+    ctx.translate(9, -20);
+    ctx.rotate(-2.25 + wave);
+    ctx.fillStyle = '#92400e';
+    drawRoundedRect(ctx, -2.5, 0, 5.5, 13, 2.8);
+    ctx.fillStyle = '#fde68a';
+    ctx.beginPath(); ctx.arc(0.3, 12, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Bear Round Ears
+    ctx.fillStyle = '#92400e';
+    ctx.beginPath(); ctx.arc(-9, -39, 4.5, 0, Math.PI * 2); ctx.arc(9, -39, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fcd34d';
+    ctx.beginPath(); ctx.arc(-9, -39, 2.2, 0, Math.PI * 2); ctx.arc(9, -39, 2.2, 0, Math.PI * 2); ctx.fill();
+
+    // Bear Head
+    ctx.fillStyle = '#b45309';
+    ctx.beginPath(); ctx.arc(0, -32, 10.5, 0, Math.PI * 2); ctx.fill();
+
+    // Red Superhero Eye Mask!
+    ctx.fillStyle = '#dc2626';
+    drawRoundedRect(ctx, -10, -36.5, 20, 5.2, 2.5);
+
+    // Bright Eyes inside mask
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(-4, -34, 2, 0, Math.PI * 2); ctx.arc(4, -34, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(-3.8, -34, 1.1, 0, Math.PI * 2); ctx.arc(4.2, -34, 1.1, 0, Math.PI * 2); ctx.fill();
+
+    // Cute tan muzzle, nose & happy smile
+    ctx.fillStyle = '#fde68a';
+    ctx.beginPath(); ctx.ellipse(0, -28.2, 5.2, 3.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.ellipse(0, -29.5, 2, 1.3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.arc(0, -27.8, 2.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  } else if (cameo.kind === 'mc_steve' || cameo.kind === 'mc_alex') {
+    // --- MINECRAFT-STYLE BLOCKY CHARACTER (Steve / Alex) WAVING! ---
+    const isAlex = cameo.kind === 'mc_alex';
+    // Blocky Legs
+    ctx.fillStyle = isAlex ? '#78350f' : '#1d4ed8';
+    ctx.fillRect(-6, -12, 5.5, 13);
+    ctx.fillRect(0.5, -12, 5.5, 13);
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(-6, -2, 5.5, 3);
+    ctx.fillRect(0.5, -2, 5.5, 3);
+
+    // Blocky Shirt Torso
+    ctx.fillStyle = isAlex ? '#65a30d' : '#06b6d4';
+    ctx.fillRect(-7, -26, 14, 14);
+    ctx.fillStyle = isAlex ? '#4d7c0f' : '#0891b2';
+    ctx.fillRect(-7, -15, 14, 3);
+
+    // Left Blocky Arm (holding tiny diamond pickaxe for Steve!)
+    ctx.fillStyle = isAlex ? '#65a30d' : '#06b6d4';
+    ctx.fillRect(-12, -26, 5, 5);
+    ctx.fillStyle = '#f5cba7';
+    ctx.fillRect(-12, -21, 5, 9);
+    if (!isAlex) {
+      // Mini blocky diamond pickaxe
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(-15, -23, 2.5, 13);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(-19, -25, 10, 3);
+      ctx.fillRect(-20, -23, 3, 2.5);
+      ctx.fillRect(-11, -23, 3, 2.5);
+    }
+
+    // Right Blocky WAVING Arm!
+    ctx.save();
+    ctx.translate(9, -24);
+    ctx.rotate(-2.35 + wave);
+    ctx.fillStyle = isAlex ? '#65a30d' : '#06b6d4';
+    ctx.fillRect(-2.5, 0, 5, 5);
+    ctx.fillStyle = '#f5cba7';
+    ctx.fillRect(-2.5, 5, 5, 9);
+    ctx.restore();
+
+    // Square Blocky Head
+    ctx.fillStyle = '#f5cba7';
+    ctx.fillRect(-7.5, -41, 15, 15);
+    // Blocky Pixel Hair
+    ctx.fillStyle = isAlex ? '#ea580c' : '#5c3a21';
+    ctx.fillRect(-7.5, -41, 15, 4.5);
+    ctx.fillRect(-7.5, -37, 2.5, 4);
+    if (isAlex) {
+      ctx.fillRect(-9.5, -35, 2.5, 9); // orange side braid
+    } else {
+      ctx.fillRect(5, -37, 2.5, 3);
+    }
+    // Crisp Pixel Eyes
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-5.5, -34.5, 4, 2.2);
+    ctx.fillRect(1.5, -34.5, 4, 2.2);
+    ctx.fillStyle = isAlex ? '#16a34a' : '#312e81';
+    ctx.fillRect(-3.5, -34.5, 2, 2.2);
+    ctx.fillRect(1.5, -34.5, 2, 2.2);
+    // Blocky smile / beard
+    ctx.fillStyle = isAlex ? '#b45309' : '#78350f';
+    ctx.fillRect(-3, -29.5, 6, 2);
+  } else {
+    // --- MINECRAFT-STYLE FRIENDLY GREEN CREEPER HOPPING ON THE GRASS! ---
+    // 4 Blocky Feet
+    ctx.fillStyle = '#15803d';
+    ctx.fillRect(-8, -7, 6, 8);
+    ctx.fillRect(2, -7, 6, 8);
+    ctx.fillStyle = '#14532d';
+    ctx.fillRect(-8, -2, 6, 3);
+    ctx.fillRect(2, -2, 6, 3);
+
+    // Tall Blocky Green Body with pixel mosaic
+    ctx.fillStyle = '#22c55e';
+    ctx.fillRect(-6, -26, 12, 20);
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(-5, -24, 4, 4); ctx.fillRect(1, -16, 4, 4);
+    ctx.fillStyle = '#16a34a';
+    ctx.fillRect(1, -23, 4, 4); ctx.fillRect(-5, -14, 4, 4);
+
+    // Square Blocky Green Head
+    ctx.fillStyle = '#22c55e';
+    ctx.fillRect(-8.5, -42, 17, 16);
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(-7.5, -41, 4, 4); ctx.fillRect(3.5, -30, 4, 3);
+    ctx.fillStyle = '#16a34a';
+    ctx.fillRect(3.5, -41, 4, 4);
+
+    // Iconic Blocky Creeper Face
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(-6, -38, 4.2, 4.2);
+    ctx.fillRect(1.8, -38, 4.2, 4.2);
+    ctx.fillRect(-2.2, -34, 4.4, 4);
+    ctx.fillRect(-4.5, -32, 2.5, 4.5);
+    ctx.fillRect(2, -32, 2.5, 4.5);
+  }
+
+  // Cheerful waving bubble when our 2-İ car is nearby!
+  const distToCar = Math.abs(cameo.wx - world.carWorldX);
+  if (distToCar < 310) {
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(excited ? '🎉' : '👋', 14, -42 - Math.sin(t * 6) * 2);
+  }
+
+  ctx.restore();
+}
+
+// Draws a single stop's ground-locked scene & roadside metallic pole at its exact screenX!
+function drawWorldStop(ctx, stop, sx) {
+  const id = stop.signId;
+  const solved = stop.solved;
+  const passed = stop.passed;
+  const dtSolved = solved ? Math.max(0, world.t - stop.solvedAt) : 0;
+
+  ctx.save();
+  // Translate so local x = 470 aligns directly with stop's worldX (sx)
+  ctx.translate(sx - 470, 0);
+
+  // Subtle stop milestone marker on grass verge
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+  drawRoundedRect(ctx, 290, 151, 56, 13, 4);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 9px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`DURAK ${stop.idx + 1}`, 318, 160.5);
+
+  // -- Blue Bike Lane stripe (local 460px segment) --
+  if (id === 'mecburi_bisiklet') {
+    ctx.fillStyle = '#0284c7';
+    ctx.fillRect(220, 176, 520, 22);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fillRect(220, 197, 520, 2);
+    const cycX = solved ? Math.min(700, 380 + dtSolved * 85) : 430 + Math.sin(world.t * 2) * 10;
+    drawCyclist(ctx, cycX, 184);
+  }
+
+  // -- Zebra Crossings (Yaya & Okul) --
+  if (id === 'yaya_gecidi_bilgi' || id === 'okul_gecidi_bilgi' || id === 'yaya_gecidi_uyari' || id === 'okul_gecidi_uyari') {
+    const zx = id.includes('uyari') ? 515 : 430;
+    ctx.fillStyle = '#ffffff';
+    for (let s = 0; s < 5; s++) ctx.fillRect(zx, 180 + s * 15, 48, 9);
+
+    if (id.includes('okul')) {
+      ctx.fillStyle = '#fef08a';
+      drawRoundedRect(ctx, 370, 82, 130, 74, 6);
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.moveTo(362, 85); ctx.lineTo(435, 52); ctx.lineTo(508, 85); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('OKUL', 435, 102);
+      ctx.fillStyle = '#78350f'; drawRoundedRect(ctx, 422, 124, 26, 32, 3);
+      // Kids walk across when solved, finish onto bottom sidewalk before car drives through!
+      const walkY = passed ? 250 : (solved ? Math.min(248, 162 + dtSolved * 48) : 162);
+      const isWalking = solved && !passed && walkY < 247;
+      drawWalker(ctx, zx + 18, walkY, '#2563eb', 0.9, isWalking ? world.t * 9 : 0);
+      drawWalker(ctx, zx + 34, Math.min(252, walkY + 4), '#ec4899', 0.78, isWalking ? world.t * 9 + 1 : 0);
+    } else {
+      const walkY = passed ? 250 : (solved ? Math.min(248, 162 + dtSolved * 50) : 162);
+      const isWalking = solved && !passed && walkY < 247;
+      drawWalker(ctx, zx + 24, walkY, '#0ea5e9', 1, isWalking ? world.t * 9 : 0);
+    }
+  }
+
+  // -- Bus Stop (Durak) --
+  if (id === 'durak') {
+    ctx.fillStyle = '#1e40af'; drawRoundedRect(ctx, 395, 102, 92, 8, 3);
+    ctx.fillStyle = 'rgba(186,230,253,0.75)'; ctx.fillRect(402, 110, 78, 46);
+    ctx.fillStyle = '#334155'; ctx.fillRect(400, 110, 4, 50); ctx.fillRect(478, 110, 4, 50);
+    drawWalker(ctx, 424, 156, '#f59e0b', 0.85, 0);
+    drawWalker(ctx, 452, 156, '#8b5cf6', 0.85, 0);
+    const busX = solved ? Math.max(398, 520 - dtSolved * 80) : 520;
+    ctx.fillStyle = '#facc15'; drawRoundedRect(ctx, busX, 156, 114, 42, 7);
+    ctx.fillStyle = '#e0f2fe';
+    for (let k = 0; k < 4; k++) ctx.fillRect(busX + 10 + k * 25, 163, 19, 14);
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(busX + 26, 200, 8.5, 0, Math.PI * 2); ctx.arc(busX + 88, 200, 8.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // -- Overpass (Üst Geçit) --
+  if (id === 'ust_gecit') {
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(365, 96, 12, 80);
+    ctx.fillRect(545, 96, 12, 80);
+    drawRoundedRect(ctx, 345, 86, 232, 18, 4);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+    ctx.strokeRect(350, 72, 222, 14);
+    const px = solved ? Math.min(542, 388 + dtSolved * 58) : 410 + Math.sin(world.t * 2) * 6;
+    drawWalker(ctx, px, 84, '#10b981', 0.82, solved && px < 540 ? world.t * 9 : 0);
+  }
+
+  // -- Underpass (Alt Geçit) --
+  if (id === 'alt_gecit') {
+    ctx.fillStyle = '#0f172a'; drawRoundedRect(ctx, 410, 126, 78, 38, 6);
+    ctx.fillStyle = '#0284c7'; drawRoundedRect(ctx, 406, 120, 86, 10, 3);
+    ctx.fillStyle = '#e2e8f0';
+    for (let st = 0; st < 4; st++) ctx.fillRect(422 + st * 10, 142 + st * 5, 22, 4);
+    const wx = solved ? Math.min(458, 422 + dtSolved * 28) : 422;
+    const wy = solved ? Math.min(160, 148 + dtSolved * 10) : 148;
+    drawWalker(ctx, wx, wy, '#3b82f6', 0.8, solved && wx < 456 ? world.t * 8 : 0);
+  }
+
+  // -- Hospital (Hastane) --
+  if (id === 'hastane') {
+    ctx.fillStyle = '#ffffff'; drawRoundedRect(ctx, 375, 74, 140, 84, 6);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(375, 74, 140, 14);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(440, 96, 10, 26); ctx.fillRect(432, 104, 26, 10);
+    ctx.fillStyle = '#93c5fd';
+    for (let c = 0; c < 4; c++) ctx.fillRect(387 + c * 32, 128, 18, 16);
+  }
+
+  // -- Traffic Light (Işıklı İşaret) --
+  if (id === 'isikli_isaret') {
+    ctx.fillStyle = '#334155'; ctx.fillRect(476, 86, 6, 84);
+    ctx.fillStyle = '#1e293b'; drawRoundedRect(ctx, 466, 66, 26, 56, 7);
+    const phase = solved ? 2 : Math.floor(world.t * 1.1) % 2; // Red/Yellow while waiting, GREEN when solved!
+    const cols = ['#ef4444', '#facc15', '#22c55e'];
+    cols.forEach((col, i) => {
+      ctx.fillStyle = i === phase ? col : '#475569';
+      ctx.beginPath(); ctx.arc(479, 78 + i * 16, 5.5, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  // -- Roadworks (Yol Çalışması) --
+  if (id === 'yol_calismasi') {
+    ctx.fillStyle = '#92400e';
+    ctx.beginPath(); ctx.moveTo(475, 206); ctx.quadraticCurveTo(506, 174, 536, 206); ctx.closePath(); ctx.fill();
+    [432, 456, 545].forEach(cx => {
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.moveTo(cx, 186); ctx.lineTo(cx - 8, 206); ctx.lineTo(cx + 8, 206); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 4, 195, 8, 3);
+    });
+    drawWalker(ctx, 474, 198, '#facc15', 0.9, world.t * 3);
+  }
+
+  // -- Railway Crossings (Kontrollü & Kontrolsüz) --
+  if (id === 'kontrollu_demiryolu' || id === 'kontrolsuz_demiryolu') {
+    ctx.fillStyle = '#78350f';
+    for (let y = 160; y < 258; y += 12) ctx.fillRect(468, y, 40, 5);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(474, 156, 5, 102); ctx.fillRect(497, 156, 5, 102);
+    if (id === 'kontrollu_demiryolu') {
+      ctx.fillStyle = '#334155'; ctx.fillRect(452, 134, 8, 38);
+      ctx.save();
+      ctx.translate(456, 146);
+      // Barrier lowers while waiting/train passing, lifts open when car proceeds!
+      ctx.rotate(passed ? -0.92 : (solved ? 0 : -0.32));
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(0, -4, 62, 7);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(12, -4, 12, 7); ctx.fillRect(36, -4, 12, 7);
+      ctx.restore();
+    }
+    const trainX = passed ? 620 : (solved ? Math.min(620, 454 + dtSolved * 85) : 454);
+    const trainY = 112;
+    if (trainX < 610) {
+      ctx.fillStyle = '#1e293b'; drawRoundedRect(ctx, trainX, trainY, 68, 34, 5);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(trainX, trainY + 26, 68, 7);
+      ctx.fillStyle = '#334155'; ctx.fillRect(trainX + 10, trainY - 12, 10, 14);
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      for (let p = 0; p < 3; p++) {
+        const py = trainY - 18 - ((world.t * 24 + p * 14) % 34);
+        ctx.beginPath(); ctx.arc(trainX + 15 + p * 8, py, 6 + p * 2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  // -- Cyclist Crossing (Bisiklet Geçebilir / Giremez) --
+  if (id === 'bisiklet_gecebilir' || id === 'bisiklet_giremez') {
+    const cx = id === 'bisiklet_gecebilir'
+      ? (solved ? Math.min(545, 450 + dtSolved * 40) : 450)
+      : 440;
+    drawCyclist(ctx, cx, 192);
+  }
+
+  // -- Intersection / Oncoming Car (localized to this stop!) --
+  if (id === 'sola_donus_yapilmaz') {
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(425, 148, 84, 34);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(465, 152, 4, 20);
+  }
+  if (id === 'iki_yonlu_trafik' || id === 'girisi_olmayan_yol' || id === 'sola_donus_yapilmaz') {
+    const ox = 610 - ((world.t * 80) % 340);
+    drawCuteCar(ctx, ox, 194, '#3b82f6', 0.82, -1, 0, 3.5, world.t * 6, false);
+  }
+
+  // -- Dikkat (Flashing amber hazard beacons + curve chevron) --
+  if (id === 'dikkat') {
+    const blink = Math.floor(world.t * 3) % 2 === 0;
+    [418, 492].forEach(bx => {
+      ctx.fillStyle = '#334155'; ctx.fillRect(bx - 3, 144, 6, 30);
+      ctx.fillStyle = blink ? '#facc15' : '#a16207';
+      ctx.beginPath(); ctx.arc(bx, 140, 8, 0, Math.PI * 2); ctx.fill();
+      if (blink) {
+        ctx.fillStyle = 'rgba(250,204,21,0.32)';
+        ctx.beginPath(); ctx.arc(bx, 140, 16, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    ctx.fillStyle = '#1e293b'; drawRoundedRect(ctx, 434, 150, 42, 16, 3);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.moveTo(445, 154); ctx.lineTo(453, 158); ctx.lineTo(445, 162); ctx.moveTo(458, 154); ctx.lineTo(466, 158); ctx.lineTo(458, 162); ctx.fill();
+  }
+
+  // -- Yaya Giremez --
+  if (id === 'yaya_giremez') {
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(340, 162, 240, 6);
+    ctx.fillStyle = '#64748b';
+    for (let x = 350; x <= 570; x += 36) ctx.fillRect(x, 162, 4, 14);
+    drawWalker(ctx, 452, 154, '#f43f5e', 0.85, 0);
+    const fx = 330 + ((world.t * 150) % 290);
+    drawCuteCar(ctx, fx, 192, '#10b981', 0.82, 1, 0, 5, world.t * 9, false);
+  }
+
+  // -- Motorlu Taşıt Giremez --
+  if (id === 'motorlu_tasit_giremez') {
+    ctx.strokeStyle = '#15803d'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(465, 154, 42, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle = '#16a34a';
+    drawRoundedRect(ctx, 438, 102, 54, 18, 6);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('PARK', 465, 115);
+    drawCuteCar(ctx, solved ? 555 : 465, 195, '#6366f1', 0.78, -1, 0, 0, 0, true);
+  }
+
+  // -- Truck (Kamyon Giremez) --
+  if (id === 'kamyon_giremez') {
+    const tx = solved ? Math.min(585, 455 + dtSolved * 70) : 455;
+    ctx.fillStyle = '#f97316'; drawRoundedRect(ctx, tx, 152, 86, 44, 5);
+    ctx.fillStyle = '#dc2626'; drawRoundedRect(ctx, tx - 30, 166, 32, 30, 5);
+    ctx.fillStyle = '#dbeafe'; ctx.fillRect(tx - 24, 171, 16, 12);
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(tx - 14, 198, 9, 0, Math.PI * 2); ctx.arc(tx + 66, 198, 9, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // -- Speed Radar (Azami Hız 50) --
+  if (id === 'azami_hiz_50') {
+    ctx.fillStyle = '#1e293b'; drawRoundedRect(ctx, 416, 98, 72, 34, 6);
+    ctx.fillStyle = solved ? '#4ade80' : '#f87171';
+    ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(solved ? '50 km' : '70 km', 452, 121);
+  }
+
+  // -- Pedestrian Plaza (Mecburi Yaya / Taşıt Trafiğine Kapalı) --
+  if (id === 'mecburi_yaya' || id === 'tasit_trafigine_kapali') {
+    [390, 480].forEach((ux, i) => {
+      ctx.fillStyle = i ? '#ec4899' : '#f59e0b';
+      ctx.beginPath(); ctx.arc(ux, 144, 24, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#475569'; ctx.fillRect(ux - 1.5, 144, 3, 24);
+    });
+    drawWalker(ctx, 420 + Math.sin(world.t * 2) * 10, 194, '#8b5cf6', 0.9, world.t * 5);
+    drawWalker(ctx, 456 + Math.cos(world.t * 2) * 10, 198, '#10b981', 0.85, world.t * 5 + 1);
+  }
+
+  // -- No-Parking Curb --
+  if (id === 'park_edilmez' || id === 'duraklama_park_yasak') {
+    ctx.fillStyle = '#facc15';
+    for (let x = 350; x < 560; x += 26) ctx.fillRect(x, 173, 16, 4);
+    ctx.fillStyle = '#dc2626';
+    drawRoundedRect(ctx, 446, 144, 12, 18, 4);
+    ctx.fillRect(443, 148, 18, 4);
+  }
+
+  // -- Slippery Puddles (ground-locked to the rainy stop!) --
+  if (id === 'kaygan_yol') {
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.48)';
+    ctx.beginPath(); ctx.ellipse(410, 224, 56, 11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(530, 234, 46, 9, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ROADSIDE METALLIC SIGNPOST (physically locked to this stop at local x = 470 + POLE_OFFSET!)
+  const poleLocalX = 470 + POLE_OFFSET;
+  ctx.fillStyle = 'rgba(15,23,42,0.22)';
+  ctx.beginPath(); ctx.ellipse(poleLocalX, 173, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(poleLocalX - 4, 86, 8, 87);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(poleLocalX - 2, 86, 2.5, 87);
+
+  ctx.restore();
+}
+
+function updatePoleOverlays() {
+  const layer = document.getElementById('pole-overlay-layer');
+  if (!layer) return;
+  world.stops.forEach(s => {
+    const el = document.getElementById('pole-sign-' + s.idx);
+    if (!el) return;
+    const poleScreenX = (s.worldX + POLE_OFFSET) - world.cameraX;
+    if (poleScreenX > -110 && poleScreenX < CANVAS_W + 110) {
+      el.style.display = 'block';
+      el.style.left = `${(poleScreenX / CANVAS_W) * 100}%`;
+    } else {
+      el.style.display = 'none';
+    }
+  });
+}
+
+function drawSceneCanvas() {
+  const canvas = document.getElementById('road-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  world.t += 0.016;
+
+  // --- CAR WORLD-SPACE PHYSICS (Smooth accelerate, cruise, smooth brake at exact stop!) ---
+  const distToTarget = world.targetCarX - world.carWorldX;
+  if (world.driving) {
+    if (distToTarget > 2.0) {
+      // Desired braking curve: slows down smoothly over the last 240px!
+      const desiredSpeed = Math.min(11.5, Math.max(1.2, Math.sqrt(distToTarget * 0.42)));
+      if (world.carSpeed < desiredSpeed) {
+        world.carSpeed = Math.min(desiredSpeed, world.carSpeed + 0.42);
+      } else {
+        world.carSpeed += (desiredSpeed - world.carSpeed) * 0.16;
+      }
+      world.carWorldX += world.carSpeed;
+
+      // Gentle exhaust puffs while accelerating (aligned with rear chrome tailpipe!)
+      if (world.carSpeed > 2.5 && Math.random() < 0.28) {
+        world.exhaust.push({
+          wx: world.carWorldX - 60,
+          y: 232 + (Math.random() - 0.5) * 3,
+          vx: -0.6 - Math.random() * 0.8,
+          vy: -0.4 - Math.random() * 0.5,
+          r: 3 + Math.random() * 3,
+          life: 1
+        });
+      }
+    } else {
+      // Arrived cleanly at stop!
+      world.carWorldX = world.targetCarX;
+      world.carSpeed = 0;
+      world.driving = false;
+      const cb = world.onArrive;
+      world.onArrive = null;
+      if (cb) cb();
+    }
+  } else {
+    world.carSpeed = 0;
+  }
+
+  // Camera tracks car 1:1 so world stays completely rock-solid when car stops!
+  world.cameraX = world.carWorldX - CAR_SCREEN_X;
+
+  // Smooth rain intensity based on proximity to any 'kaygan_yol' stop in this chapter
+  const rainStop = world.stops.find(s => s.signId === 'kaygan_yol');
+  let rainAlpha = 0;
+  if (rainStop) {
+    const d = Math.abs((world.carWorldX + PARK_BEFORE_STOP) - rainStop.worldX);
+    rainAlpha = Math.max(0, Math.min(1, 1 - (d - 220) / 420));
+  }
+
+  // 1. SKY GRADIENT
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.65);
+  if (world.theme === 'morning') {
+    sky.addColorStop(0, '#38bdf8'); sky.addColorStop(1, '#e0f2fe');
+  } else if (world.theme === 'rainy') {
+    sky.addColorStop(0, '#60a5fa'); sky.addColorStop(1, '#dbeafe');
+  } else {
+    sky.addColorStop(0, '#f97316'); sky.addColorStop(0.5, '#fdba74'); sky.addColorStop(1, '#fef3c7');
+  }
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  if (rainAlpha > 0.01) {
+    ctx.fillStyle = `rgba(51, 65, 85, ${rainAlpha * 0.62})`;
+    ctx.fillRect(0, 0, W, H * 0.68);
+  }
+
+  // Sun (fades gently in rain)
+  if (rainAlpha < 0.95) {
+    ctx.save();
+    ctx.globalAlpha = 1 - rainAlpha;
+    ctx.fillStyle = world.theme === 'sunset' ? '#fef08a' : '#fde047';
+    ctx.beginPath();
+    ctx.arc(world.theme === 'sunset' ? 110 : 770, world.theme === 'sunset' ? 68 : 48, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Soft Drifting Clouds (gentle atmospheric parallax)
+  ctx.fillStyle = rainAlpha > 0.5 ? 'rgba(203,213,225,0.75)' : 'rgba(255,255,255,0.86)';
+  for (let i = 0; i < 4; i++) {
+    const cx = ((i * 250 - world.t * (7 + i * 1.5) - world.cameraX * 0.08) % (W + 160) + W + 160) % (W + 160) - 80;
+    const cy = 34 + (i % 2) * 24;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.arc(cx + 18, cy - 5, 22, 0, Math.PI * 2);
+    ctx.arc(cx + 38, cy, 16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Distant Rolling Hills (true parallax linked to cameraX — stops when car stops!)
+  ctx.fillStyle = rainAlpha > 0.5 ? '#4d7c66' : (world.theme === 'sunset' ? '#65a30d' : '#4ade80');
+  ctx.beginPath();
+  ctx.moveTo(0, 155);
+  for (let x = 0; x <= W; x += 20) {
+    const y = 132 + Math.sin((x + world.cameraX * 0.2) * 0.012) * 14;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(W, 175); ctx.lineTo(0, 175); ctx.closePath(); ctx.fill();
+
+  // World-Space Scenery (Houses, Trees, Streetlamps — 100% locked to the ground!)
+  for (const item of world.scenery) {
+    const sx = item.wx - world.cameraX;
+    if (sx < -120 || sx > W + 120) continue;
+    if (item.kind === 'house') {
+      ctx.fillStyle = item.color;
+      drawRoundedRect(ctx, sx, 152 - item.h, item.w, item.h, 5);
+      ctx.fillStyle = item.roof;
+      ctx.beginPath();
+      ctx.moveTo(sx - 4, 152 - item.h + 2);
+      ctx.lineTo(sx + item.w / 2, 152 - item.h - 14);
+      ctx.lineTo(sx + item.w + 4, 152 - item.h + 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+        if (8 + c * 15 + 9 < item.w - 4) ctx.fillRect(sx + 8 + c * 15, 152 - item.h + 10 + r * 14, 9, 8);
+      }
+    } else if (item.kind === 'tree') {
+      ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 18, 130, 7, 22);
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath(); ctx.arc(sx + 21.5, 122, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(sx + 16, 118, 9, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // Streetlamp + bush
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx + 20, 108, 4, 52);
+      ctx.fillRect(sx + 20, 108, 16, 3);
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(sx + 34, 114, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.arc(sx + 5, 148, 11, 0, Math.PI * 2); ctx.arc(sx + 16, 150, 9, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Grass verge + Waving Cameos (Süper Ayı & Minecraft friends!) + Sidewalk
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(0, 148, W, 16);
+  for (const c of world.cameos) {
+    const cx = c.wx - world.cameraX;
+    if (cx > -60 && cx < W + 60) {
+      drawCameoCharacter(ctx, c, cx);
+    }
+  }
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(0, 160, W, 16);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(0, 173, W, 3);
+
+  // Asphalt Road
+  ctx.fillStyle = rainAlpha > 0.4 ? '#1e293b' : '#334155';
+  ctx.fillRect(0, 176, W, 84);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(0, 256, W, 6);
+
+  // World-Space Dashed Road Markings (1:1 locked to ground!)
+  ctx.fillStyle = '#f8fafc';
+  const dashMod = ((world.cameraX % 64) + 64) % 64;
+  for (let x = -dashMod; x < W + 64; x += 64) {
+    ctx.fillRect(x, 214, 34, 5);
+  }
+
+  // 2. DRAW ALL VISIBLE STOPS IN TRUE WORLD SPACE!
+  // Passing stops glide cleanly off the left while upcoming stops glide in from the right!
+  for (const s of world.stops) {
+    const sx = s.worldX - world.cameraX;
+    if (sx > -380 && sx < W + 380) {
+      drawWorldStop(ctx, s, sx);
+    }
+  }
+
+  // Finish Line Arch after the last stop!
+  const finX = world.finishWorldX - world.cameraX;
+  if (finX > -140 && finX < W + 140) {
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(finX - 54, 86, 10, 88);
+    ctx.fillRect(finX + 44, 86, 10, 88);
+    ctx.fillStyle = '#ffffff';
+    drawRoundedRect(ctx, finX - 60, 72, 120, 26, 6);
+    for (let c = 0; c < 10; c++) {
+      ctx.fillStyle = c % 2 === 0 ? '#0f172a' : '#facc15';
+      ctx.fillRect(finX - 56 + c * 11.2, 75, 11.2, 7);
+    }
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('BİTİŞ 🏁', finX, 94);
+  }
+
+  // 3. EXHAUST PUFFS (world-space)
+  for (let i = world.exhaust.length - 1; i >= 0; i--) {
+    const e = world.exhaust[i];
+    e.wx += e.vx; e.y += e.vy; e.r += 0.14; e.life -= 0.032;
+    if (e.life <= 0) { world.exhaust.splice(i, 1); continue; }
+    ctx.fillStyle = `rgba(241, 245, 249, ${e.life * 0.55})`;
+    ctx.beginPath(); ctx.arc(e.wx - world.cameraX, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 4. PLAYER CAR IN FOREGROUND LANE
+  const curStop = world.stops[story.stepIdx];
+  const isSkidding = curStop && curStop.signId === 'kaygan_yol' && !curStop.solved && !world.driving;
+  const wobble = isSkidding ? 0.065 : (world.t - world.wrongAt < 0.45 ? 0.085 : 0);
+  const braking = !world.driving || (distToTarget < 140 && distToTarget > 0);
+  drawCuteCar(ctx, CAR_SCREEN_X, 222, '#ef4444', 1.06, 1, wobble, world.carSpeed, world.carWorldX * 0.09, braking, '2-İ');
+
+  // Happy emote bubble over car on correct answer
+  if (world.t - world.happyAt < 1.3) {
+    const dy = (world.t - world.happyAt) * 18;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - (world.t - world.happyAt) / 1.3);
+    ctx.font = '22px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🌟', CAR_SCREEN_X + 10, 162 - dy);
+    ctx.restore();
+  }
+
+  // 5. RAIN OVERLAY (smoothly fades with proximity to kaygan_yol stop)
+  if (rainAlpha > 0.02) {
+    ctx.strokeStyle = `rgba(224, 242, 254, ${rainAlpha * 0.6})`;
+    ctx.lineWidth = 1.6;
+    world.raindrops.forEach(r => {
+      r.x -= 2.2 + world.carSpeed * 0.35;
+      r.y += r.v;
+      if (r.y > H) { r.y = -10; r.x = Math.random() * (W + 100); }
+      if (r.x < -20) r.x = W + 20;
+      ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - 4, r.y + r.l); ctx.stroke();
+    });
+  }
+
+  // 6. WORLD-SPACE CONFETTI PARTICLES
+  for (let i = world.particles.length - 1; i >= 0; i--) {
+    const p = world.particles[i];
+    p.wx += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.017;
+    if (p.life <= 0) { world.particles.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.wx - world.cameraX, p.y, p.size, p.size * 0.7);
+  }
+  ctx.globalAlpha = 1;
+
+  // Sync HTML vector sign overlays to every visible pole's exact world position!
+  updatePoleOverlays();
+
+  rafId = requestAnimationFrame(drawSceneCanvas);
+}
+
+function startCanvasLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(drawSceneCanvas);
+}
+function stopCanvasLoop() {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+}
+window.addEventListener('themechange', () => { if (mode === 'story') drawSceneCanvas(); });
+
+// =========================================================================
+// 6. STORY MODE ("ŞEHİR YOLCULUĞU") — PERSISTENT CANVAS & STOP-TO-STOP FLOW
+// =========================================================================
+let mode = 'story';
+let story = {
+  view: 'map', // 'map' | 'play' | 'chapter_done'
+  chapterIdx: 0,
+  stepIdx: 0,
+  firstTryCount: 0,
+  hadMistakeThisStep: false,
+  solved: false,
+  traveling: false,
+  feedback: null,
+  signChoices: [],
+  actionChoices: [],
+  wrongId: null
+};
+
+function openChapter(chIdx) {
+  const ch = CHAPTERS[chIdx];
+  story.view = 'play';
+  story.chapterIdx = chIdx;
+  story.stepIdx = 0;
+  story.firstTryCount = 0;
+  story.hadMistakeThisStep = false;
+  story.solved = false;
+  story.traveling = true;
+  story.feedback = null;
+  story.wrongId = null;
+
+  buildChapterWorld(ch);
+  prepareStepChoices(0);
+
+  // Mount persistent canvas & all pole overlays once for the whole chapter!
+  mountStoryPlayShell();
+  SFX.drive();
+
+  world.onArrive = () => {
+    story.traveling = false;
+    const sign = SIGN_BY_ID[ch.signIds[0]];
+    if (SFX[sign.sceneSfx]) SFX[sign.sceneSfx]();
+    updateStoryPanels();
+    speakTR(sign.storyPrompt);
+  };
+
+  startCanvasLoop();
+}
+
+function prepareStepChoices(idx) {
+  const ch = CHAPTERS[story.chapterIdx];
+  const sign = SIGN_BY_ID[ch.signIds[idx]];
+  story.hadMistakeThisStep = false;
+  story.solved = false;
+  story.feedback = null;
+  story.wrongId = null;
+  if (sign.challengeType === 'place_sign') {
+    story.signChoices = pickDistractors(sign, 4);
+    story.actionChoices = [];
+  } else {
+    story.signChoices = [];
+    story.actionChoices = shuffle(sign.actions);
+  }
+}
+
+function mountStoryPlayShell() {
+  const stage = document.getElementById('app-stage');
+  const ch = CHAPTERS[story.chapterIdx];
+
+  stage.innerHTML = `
+    <div class="space-y-3 max-w-[960px] mx-auto">
+      <div id="story-header-slot"></div>
+
+      <!-- PERSISTENT 60 FPS ANIMATED ROAD VIEWPORT (never resets between stops!) -->
+      <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] shadow-md bg-sky-200">
+        <canvas id="road-canvas" width="${CANVAS_W}" height="${CANVAS_H}" class="w-full h-auto block"></canvas>
+
+        <!-- World-space Pole Sign Overlay Layer (1 element per stop, moves with its pole!) -->
+        <div id="pole-overlay-layer" class="absolute inset-0 pointer-events-none overflow-hidden">
+          ${world.stops.map(s => {
+            const sign = SIGN_BY_ID[s.signId];
+            const preMounted = sign.challengeType === 'choose_action';
+            return `
+              <div id="pole-sign-${s.idx}" style="display:none; top:31%; transform:translate(-50%,-50%);" class="absolute w-16 h-16 sm:w-20 sm:h-20">
+                ${preMounted
+                  ? `<div class="w-full h-full p-1 rounded-xl bg-white/95 shadow-lg border-2 border-slate-200">${sign.svg()}</div>`
+                  : `<div class="w-full h-full rounded-full bg-amber-400 border-4 border-white shadow-lg flex items-center justify-center text-slate-900 font-black text-3xl animate-pulse">?</div>`
+                }
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div id="canvas-top-badge" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/65 text-white text-xs font-bold backdrop-blur-sm">
+          🚗 Yola çıkıyoruz...
+        </div>
+      </div>
+
+      <div id="story-controls-slot"></div>
+    </div>
+  `;
+
+  updateStoryPanels();
+}
+
+function refreshPoleSignElement(stopIdx) {
+  const s = world.stops[stopIdx];
+  const el = document.getElementById('pole-sign-' + stopIdx);
+  if (!el || !s) return;
+  const sign = SIGN_BY_ID[s.signId];
+  el.innerHTML = `<div class="w-full h-full p-1 rounded-xl bg-white/95 shadow-lg border-2 border-emerald-400 sign-snap">${sign.svg()}</div>`;
+}
+
+function updateStoryPanels() {
+  const headerSlot = document.getElementById('story-header-slot');
+  const controlsSlot = document.getElementById('story-controls-slot');
+  const badge = document.getElementById('canvas-top-badge');
+  if (!headerSlot || !controlsSlot) return;
+
+  const ch = CHAPTERS[story.chapterIdx];
+  const sign = SIGN_BY_ID[ch.signIds[story.stepIdx]];
+  const total = ch.signIds.length;
+  const completedCount = world.stops.filter(s => s.solved).length;
+  const pct = Math.round((completedCount / total) * 100);
+
+  if (badge) {
+    if (world.finishing) badge.textContent = '🏁 Bitiş çizgisine gidiyoruz!';
+    else if (story.traveling) badge.textContent = `🚗 Durak ${story.stepIdx + 1}'e ilerleniyor...`;
+    else if (story.solved) badge.textContent = `✓ ${sign.name}`;
+    else badge.textContent = sign.challengeType === 'choose_action' ? `📍 ${sign.name}` : '❓ Bu direğe hangi levha takılmalı?';
+  }
+
+  headerSlot.innerHTML = `
+    <div class="space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <button onclick="story.view='map';world.onArrive=null;renderStory()" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer">
+            ← Harita
+          </button>
+          <span class="font-extrabold">${ch.icon} ${ch.title}</span>
+        </div>
+        <div class="flex items-center gap-2 font-bold tabular-nums">
+          <span class="px-2 py-0.5 rounded-full border ${catBadgeCls(sign.cat)}">${sign.challengeType === 'place_sign' ? '🪧 Levha Yerleştir' : '🧭 Güvenli Karar'}</span>
+          <span class="text-[var(--muted-foreground)]">Durak ${story.stepIdx + 1} / ${total}</span>
+        </div>
+      </div>
+      <div class="relative w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-500" style="width:${pct}%"></div>
+      </div>
+    </div>
+  `;
+
+  if (story.traveling || world.finishing) {
+    controlsSlot.innerHTML = `
+      <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center gap-3 text-sm font-bold text-[var(--muted-foreground)] anim-fade">
+        <span class="text-2xl">🚗</span>
+        <span>${world.finishing ? 'Harika yolculuk! Bitiş takından geçiyoruz...' : `Yolculuk devam ediyor — Durak ${story.stepIdx + 1} yaklaşıyor...`}</span>
+      </div>
+    `;
+    return;
+  }
+
+  controlsSlot.innerHTML = `
+    <div class="space-y-3 anim-fade">
+      <!-- Narrator Comic Bubble -->
+      <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-xl shrink-0">
+          👮
+        </div>
+        <div class="flex-1 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--primary)]">Trafik Rehberi</span>
+            <button onclick="speakTR(SIGN_BY_ID['${sign.id}'].storyPrompt)" class="text-xs px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+              🔊 Tekrar Dinle
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold leading-relaxed">${sign.storyPrompt}</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CHOICES AREA -->
+      ${sign.challengeType === 'place_sign' ? `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          ${story.signChoices.map(opt => {
+            let cls = 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] hover:-translate-y-0.5';
+            if (story.solved && opt.id === sign.id) cls = 'bg-emerald-500/15 border-emerald-500 ring-2 ring-emerald-500/40';
+            else if (story.wrongId === opt.id) cls = 'bg-rose-500/15 border-rose-500 anim-shake';
+            else if (story.solved) cls = 'bg-[var(--card)] border-[var(--border)] opacity-50';
+            return `
+              <button onclick="chooseStorySign('${opt.id}')" ${story.solved ? 'disabled' : ''} class="p-3 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition-all ${story.solved ? 'cursor-default' : 'cursor-pointer'} ${cls}">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 p-1.5 rounded-xl sign-plate">${opt.svg()}</div>
+                <span class="text-xs font-bold text-center leading-tight min-h-[28px] flex items-center">
+                  ${story.solved || story.wrongId === opt.id ? opt.name : 'Direğe Tak'}
+                </span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="space-y-2">
+          ${story.actionChoices.map((act, idx) => {
+            let cls = 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]';
+            let icon = ['A', 'B', 'C'][idx];
+            if (story.solved && act.ok) { cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold'; icon = '✓'; }
+            else if (story.wrongId === idx) { cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 anim-shake'; icon = '✕'; }
+            else if (story.solved) cls = 'bg-[var(--card)] border-[var(--border)] opacity-50';
+            return `
+              <button onclick="chooseStoryAction(${idx})" ${story.solved ? 'disabled' : ''} class="w-full text-left px-4 py-3 rounded-xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-3 transition-all ${story.solved ? 'cursor-default' : 'cursor-pointer'} ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-extrabold shrink-0">${icon}</span>
+                <span>${act.text}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `}
+
+      <!-- Feedback & Next Banner -->
+      ${story.feedback ? `
+        <div class="p-3.5 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-3 anim-fade ${story.feedback.ok ? 'bg-emerald-500/10 border-emerald-500/50' : 'bg-amber-500/10 border-amber-500/50'}">
+          <div class="text-xs sm:text-sm flex-1 min-w-[220px] leading-snug">
+            <strong class="${story.feedback.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}">
+              ${story.feedback.ok ? `🎉 ${sign.name}! (+${story.feedback.pts} Puan)` : '💡 Küçük İpucu:'}
+            </strong>
+            <span> ${story.feedback.text}</span>
+          </div>
+          ${story.solved ? `
+            <button onclick="nextStoryStep()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95 shrink-0">
+              ${story.stepIdx + 1 >= total ? '🏁 Bitiş Çizgisine Sür →' : '🚗 Yola Devam Et →'}
+            </button>
+          ` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function chooseStorySign(pickedId) {
+  if (story.solved || story.traveling) return;
+  const ch = CHAPTERS[story.chapterIdx];
+  const sign = SIGN_BY_ID[ch.signIds[story.stepIdx]];
+  const curStop = world.stops[story.stepIdx];
+
+  if (pickedId === sign.id) {
+    story.solved = true;
+    story.wrongId = null;
+    curStop.solved = true;
+    curStop.solvedAt = world.t;
+    const pts = story.hadMistakeThisStep ? 15 : 25;
+    if (!story.hadMistakeThisStep) story.firstTryCount++;
+    markMastered(sign.id, pts);
+    story.feedback = { ok: true, text: sign.successMsg, pts };
+    world.happyAt = world.t;
+    refreshPoleSignElement(story.stepIdx);
+    spawnWorldConfetti(curStop.worldX + POLE_OFFSET, 86, 36);
+    SFX.correct();
+    updateStoryPanels();
+    speakTR(`${sign.name}! ${sign.successMsg}`);
+  } else {
+    story.hadMistakeThisStep = true;
+    story.wrongId = pickedId;
+    const picked = SIGN_BY_ID[pickedId];
+    story.feedback = {
+      ok: false,
+      text: `Seçtiğin levha "${picked.name}". İpucu: ${sign.rule} — ${sign.desc}`
+    };
+    world.wrongAt = world.t;
+    SFX.wrong();
+    updateStoryPanels();
+    speakTR(`O levha ${picked.name}. Tekrar dene!`);
+  }
+}
+
+function chooseStoryAction(idx) {
+  if (story.solved || story.traveling) return;
+  const ch = CHAPTERS[story.chapterIdx];
+  const sign = SIGN_BY_ID[ch.signIds[story.stepIdx]];
+  const curStop = world.stops[story.stepIdx];
+  const act = story.actionChoices[idx];
+
+  if (act.ok) {
+    story.solved = true;
+    story.wrongId = null;
+    curStop.solved = true;
+    curStop.solvedAt = world.t;
+    const pts = story.hadMistakeThisStep ? 15 : 25;
+    if (!story.hadMistakeThisStep) story.firstTryCount++;
+    markMastered(sign.id, pts);
+    story.feedback = { ok: true, text: sign.successMsg, pts };
+    world.happyAt = world.t;
+    spawnWorldConfetti(curStop.worldX + POLE_OFFSET, 86, 36);
+    SFX.correct();
+    updateStoryPanels();
+    speakTR(sign.successMsg);
+  } else {
+    story.hadMistakeThisStep = true;
+    story.wrongId = idx;
+    story.feedback = { ok: false, text: act.tip };
+    world.wrongAt = world.t;
+    SFX.wrong();
+    updateStoryPanels();
+    speakTR(act.tip);
+  }
+}
+
+function nextStoryStep() {
+  if (story.traveling || world.finishing) return;
+  const ch = CHAPTERS[story.chapterIdx];
+  const prevStop = world.stops[story.stepIdx];
+  if (prevStop) {
+    prevStop.passed = true;
+    prevStop.passedAt = world.t;
+  }
+
+  if (story.stepIdx + 1 >= ch.signIds.length) {
+    // Drive smoothly past the final stop and through the Finish Arch!
+    world.finishing = true;
+    world.driving = true;
+    world.targetCarX = world.finishWorldX + 110;
+    SFX.drive();
+    updateStoryPanels();
+    world.onArrive = () => {
+      spawnWorldConfetti(world.finishWorldX, 95, 48);
+      SFX.win();
+      setTimeout(() => {
+        const pct = story.firstTryCount / ch.signIds.length;
+        const earned = pct >= 0.85 ? 3 : pct >= 0.6 ? 2 : 1;
+        save.chapterStars[story.chapterIdx] = Math.max(save.chapterStars[story.chapterIdx], earned);
+        persistSave();
+        story.view = 'chapter_done';
+        world.finishing = false;
+        stopCanvasLoop();
+        renderStory();
+        speakTR(`Tebrikler! ${ch.title} bölümünü ${earned} yıldızla tamamladın!`);
+      }, 650);
+    };
+  } else {
+    // Advance to the next stop along the continuous road!
+    story.stepIdx++;
+    story.traveling = true;
+    prepareStepChoices(story.stepIdx);
+    const nextStop = world.stops[story.stepIdx];
+    world.targetCarX = nextStop.worldX - PARK_BEFORE_STOP;
+    world.driving = true;
+    SFX.drive();
+    updateStoryPanels();
+
+    world.onArrive = () => {
+      story.traveling = false;
+      const nextSign = SIGN_BY_ID[nextStop.signId];
+      if (SFX[nextSign.sceneSfx]) SFX[nextSign.sceneSfx]();
+      updateStoryPanels();
+      speakTR(nextSign.storyPrompt);
+    };
+  }
+}
+
+function renderStory() {
+  const stage = document.getElementById('app-stage');
+
+  // --- CHAPTER MAP ---
+  if (story.view === 'map') {
+    stopCanvasLoop();
+    stage.innerHTML = `
+      <div class="space-y-4 anim-fade">
+        <div class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Hikaye Modu · 3 Bölüm · 28 Gerçek Durum</div>
+            <h2 class="text-lg font-extrabold">Şehir Yolculuğuna Hazır mısın?</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Arabanla şehrin yollarında durak durak ilerle! Her durakta durup ya boş direğe doğru levhayı dikecek ya da gördüğün levhaya göre güvenli kararı verip yola devam edeceksin.
+            </p>
+          </div>
+          <button onclick="openChapter(0)" class="px-5 py-3 rounded-xl text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm hover:opacity-95 cursor-pointer">
+            🚗 Yolculuğa Başla
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          ${CHAPTERS.map((ch, idx) => {
+            const stars = save.chapterStars[idx] || 0;
+            const masteredInCh = ch.signIds.filter(id => save.mastered.includes(id)).length;
+            return `
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition-colors">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-2xl">${ch.icon}</span>
+                    <span class="text-sm tracking-widest">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>
+                  </div>
+                  <div class="text-sm font-extrabold">${ch.title}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-snug">${ch.subtitle}</p>
+                  <div class="flex items-center gap-1 pt-1 flex-wrap">
+                    ${ch.signIds.slice(0, 5).map(id => `<span class="w-7 h-7 p-0.5 rounded bg-white shadow-sm inline-block">${SIGN_BY_ID[id].svg()}</span>`).join('')}
+                    <span class="text-xs font-semibold text-[var(--muted-foreground)] pl-1">+${ch.signIds.length - 5}</span>
+                  </div>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+                  <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                    <span>İlerleme</span>
+                    <span class="font-bold tabular-nums">${masteredInCh}/${ch.signIds.length} levha</span>
+                  </div>
+                  <button onclick="openChapter(${idx})" class="w-full py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95">
+                    ${stars > 0 ? '🔄 Tekrar Oyna' : '▶ Bölümü Başlat'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // --- CHAPTER COMPLETE ---
+  if (story.view === 'chapter_done') {
+    const ch = CHAPTERS[story.chapterIdx];
+    const stars = save.chapterStars[story.chapterIdx];
+    const hasNext = story.chapterIdx + 1 < CHAPTERS.length;
+    stage.innerHTML = `
+      <div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-4 anim-fade">
+        <div class="text-5xl">${'⭐'.repeat(stars)}</div>
+        <h2 class="text-xl font-extrabold">${ch.title} Tamamlandı!</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          ${ch.signIds.length} trafik durağından <strong>${story.firstTryCount}</strong> tanesini ilk denemede bildin!
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 py-2">
+          ${ch.signIds.map(id => `
+            <div class="flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] w-20">
+              <div class="w-10 h-10 p-0.5 rounded bg-white">${SIGN_BY_ID[id].svg()}</div>
+              <span class="text-xs font-semibold leading-tight text-center">${SIGN_BY_ID[id].name}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+          ${hasNext ? `<button onclick="openChapter(${story.chapterIdx + 1})" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Sonraki Bölüm →</button>` : ''}
+          <button onclick="story.view='map';renderStory()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[var(--background)] border border-[var(--border)] cursor-pointer">🗺️ Bölüm Haritası</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Re-entering play view from another tab
+  mountStoryPlayShell();
+  world.stops.forEach(s => { if (s.solved) refreshPoleSignElement(s.idx); });
+  startCanvasLoop();
+}
+
+// =========================================================================
+// 7. ARCADE MODE ("HIZLI YARIŞ" — 3 Hearts, Combo, High Score)
+// =========================================================================
+let arcade = {
+  active: false,
+  lives: 3,
+  score: 0,
+  combo: 0,
+  q: null,
+  options: [],
+  answered: false,
+  pickedId: null,
+  timer: 12,
+  timerId: null
+};
+
+function stopArcadeTimer() {
+  if (arcade.timerId) { clearInterval(arcade.timerId); arcade.timerId = null; }
+}
+
+function startArcade() {
+  stopArcadeTimer();
+  arcade.active = true;
+  arcade.lives = 3;
+  arcade.score = 0;
+  arcade.combo = 0;
+  nextArcadeQ();
+}
+
+function nextArcadeQ() {
+  stopArcadeTimer();
+  if (arcade.lives <= 0) {
+    arcade.active = false;
+    if (arcade.score > save.arcadeBest) { save.arcadeBest = arcade.score; persistSave(); }
+    SFX.win();
+    renderArcade();
+    return;
+  }
+  arcade.q = SIGNS[Math.floor(Math.random() * SIGNS.length)];
+  arcade.options = pickDistractors(arcade.q, 4);
+  arcade.answered = false;
+  arcade.pickedId = null;
+  arcade.timer = 12;
+  renderArcade();
+
+  arcade.timerId = setInterval(() => {
+    if (mode !== 'arcade' || !arcade.active || arcade.answered) return;
+    arcade.timer--;
+    const bar = document.getElementById('arc-timer-bar');
+    const txt = document.getElementById('arc-timer-txt');
+    if (bar) bar.style.width = `${(arcade.timer / 12) * 100}%`;
+    if (txt) txt.textContent = `${arcade.timer} sn`;
+    if (arcade.timer <= 0) {
+      answerArcade('__timeout__');
+    }
+  }, 1000);
+}
+
+function answerArcade(id) {
+  if (arcade.answered) return;
+  stopArcadeTimer();
+  arcade.answered = true;
+  arcade.pickedId = id;
+  if (id === arcade.q.id) {
+    arcade.combo++;
+    const mult = Math.min(3, 1 + Math.floor(arcade.combo / 3));
+    const gain = 10 * mult + arcade.timer;
+    arcade.score += gain;
+    markMastered(arcade.q.id, gain);
+    SFX.correct();
+  } else {
+    arcade.combo = 0;
+    arcade.lives--;
+    SFX.wrong();
+  }
+  renderArcade();
+  setTimeout(() => {
+    if (mode === 'arcade' && arcade.answered) nextArcadeQ();
+  }, 1100);
+}
+
+function renderArcade() {
+  const stage = document.getElementById('app-stage');
+  if (!arcade.active) {
+    stage.innerHTML = `
+      <div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-4 anim-fade">
+        <div class="text-4xl">${arcade.score > 0 ? '🏁' : '⚡'}</div>
+        <h2 class="text-xl font-extrabold">${arcade.score > 0 ? `Yarış Bitti! Skorun: ${arcade.score}` : 'Hızlı Trafik Yarışı'}</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md mx-auto">
+          Her soru için 12 saniyen ve toplam 3 canın var! Üst üste doğru bilerek <strong>x2</strong> ve <strong>x3</strong> seri çarpanı kazan.
+        </p>
+        <div class="inline-block px-4 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-bold">
+          🏆 En Yüksek Skor: ${save.arcadeBest}
+        </div>
+        <div>
+          <button onclick="startArcade()" class="px-6 py-3 rounded-xl text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95">
+            ⚡ ${arcade.score > 0 ? 'Tekrar Yarış' : 'Yarışı Başlat'}
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const mult = Math.min(3, 1 + Math.floor(arcade.combo / 3));
+  stage.innerHTML = `
+    <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+        <div class="flex items-center gap-3">
+          <span>${'❤️'.repeat(arcade.lives)}${'🖤'.repeat(3 - arcade.lives)}</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] tabular-nums">Skor: ${arcade.score}</span>
+          ${arcade.combo >= 2 ? `<span class="text-amber-500">🔥 ${arcade.combo} Seri (x${mult})</span>` : ''}
+        </div>
+        <span id="arc-timer-txt" class="tabular-nums text-[var(--muted-foreground)]">${arcade.timer} sn</span>
+      </div>
+
+      <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+        <div id="arc-timer-bar" class="h-full bg-amber-500 transition-all duration-1000" style="width:${(arcade.timer / 12) * 100}%"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pt-1">
+        <div class="sm:col-span-5 flex flex-col items-center gap-2">
+          <div class="w-36 h-36 p-2 rounded-2xl sign-plate">${arcade.q.svg()}</div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${catBadgeCls(arcade.q.cat)}">${arcade.q.rule}</span>
+        </div>
+        <div class="sm:col-span-7 space-y-2">
+          ${arcade.options.map((opt, idx) => {
+            let cls = 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]';
+            if (arcade.answered) {
+              if (opt.id === arcade.q.id) cls = 'bg-emerald-500/15 border-emerald-500 font-bold';
+              else if (opt.id === arcade.pickedId) cls = 'bg-rose-500/15 border-rose-500 anim-shake';
+              else cls = 'bg-[var(--background)] border-[var(--border)] opacity-45';
+            }
+            return `
+              <button onclick="answerArcade('${opt.id}')" ${arcade.answered ? 'disabled' : ''} class="w-full text-left px-4 py-3 rounded-xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-3 cursor-pointer ${cls}">
+                <span class="w-6 h-6 rounded-md bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-xs font-extrabold">${['A','B','C','D'][idx]}</span>
+                <span>${opt.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// 8. 3D-FLIP MEMORY MATCH ("EŞLEŞTİRME")
+// =========================================================================
+let mem = { cards: [], flipped: [], matched: new Set(), moves: 0, locked: false, cat: 'Tümü' };
+
+function initMemory(cat = mem.cat) {
+  mem.cat = cat;
+  const pool = cat === 'Tümü' ? SIGNS : SIGNS.filter(s => s.cat === cat);
+  const chosen = [];
+  const used = new Set();
+  for (const s of shuffle(pool)) {
+    if (!used.has(s.groupKey)) { used.add(s.groupKey); chosen.push(s); }
+    if (chosen.length === 6) break;
+  }
+  // If filtered category has fewer than 6 (like Mecburi=2), top up from all signs
+  if (chosen.length < 6) {
+    for (const s of shuffle(SIGNS)) {
+      if (!used.has(s.groupKey)) { used.add(s.groupKey); chosen.push(s); }
+      if (chosen.length === 6) break;
+    }
+  }
+  const deck = [];
+  chosen.forEach(s => {
+    deck.push({ pairId: s.id, type: 'img', sign: s });
+    deck.push({ pairId: s.id, type: 'txt', sign: s });
+  });
+  mem = { cards: shuffle(deck), flipped: [], matched: new Set(), moves: 0, locked: false, cat };
+  renderMemory();
+}
+
+function flipMem(i) {
+  if (mem.locked) return;
+  const c = mem.cards[i];
+  if (mem.matched.has(c.pairId) || mem.flipped.includes(i)) return;
+  SFX.flip();
+  mem.flipped.push(i);
+  renderMemory();
+
+  if (mem.flipped.length === 2) {
+    mem.moves++;
+    mem.locked = true;
+    const [a, b] = mem.flipped;
+    if (mem.cards[a].pairId === mem.cards[b].pairId) {
+      setTimeout(() => {
+        const s = mem.cards[a].sign;
+        mem.matched.add(s.id);
+        mem.flipped = [];
+        mem.locked = false;
+        markMastered(s.id, 15);
+        if (mem.matched.size === 6) { SFX.win(); speakTR('Harika! Tüm levha kartlarını eşleştirdin!'); }
+        else SFX.correct();
+        renderMemory();
+      }, 360);
+    } else {
+      setTimeout(() => {
+        SFX.wrong();
+        mem.flipped = [];
+        mem.locked = false;
+        renderMemory();
+      }, 900);
+    }
+  }
+}
+
+function renderMemory() {
+  const stage = document.getElementById('app-stage');
+  const won = mem.matched.size === 6;
+  stage.innerHTML = `
+    <div class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-3 font-bold tabular-nums">
+          <span>Eşleşen: ${mem.matched.size}/6</span>
+          <span class="text-[var(--muted-foreground)]">Hamle: ${mem.moves}</span>
+          ${won ? `<span class="text-emerald-600 dark:text-emerald-400">🎉 Tebrikler!</span>` : ''}
+        </div>
+        <button onclick="initMemory()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+          🔄 Yeni Kartlar Dağıt
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+        ${mem.cards.map((c, i) => {
+          const isM = mem.matched.has(c.pairId);
+          const isOpen = isM || mem.flipped.includes(i);
+          return `
+            <div class="flip-wrap h-[108px] sm:h-[118px]">
+              <button onclick="flipMem(${i})" ${isOpen ? 'disabled' : ''} class="w-full h-full p-0 border-0 bg-transparent ${isOpen ? 'cursor-default' : 'cursor-pointer'}">
+                <div class="flip-inner ${isOpen ? 'is-flipped' : ''}">
+                  <div class="flip-face bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-2 border-blue-400/40 flex flex-col items-center justify-center gap-1 shadow-sm hover:brightness-110">
+                    <span class="text-2xl">🚦</span>
+                    <span class="text-xs font-bold opacity-90">Kartı Aç</span>
+                  </div>
+                  <div class="flip-face flip-back flex items-center justify-center p-2 border-2 ${isM ? 'bg-emerald-500/15 border-emerald-500' : 'bg-[var(--background)] border-[var(--primary)]'}">
+                    ${c.type === 'img'
+                      ? `<div class="w-[76px] h-[76px] p-1 rounded-xl sign-plate">${c.sign.svg()}</div>`
+                      : `<span class="text-xs sm:text-sm font-extrabold text-center leading-tight px-1">${c.sign.name}</span>`
+                    }
+                  </div>
+                </div>
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// 9. INTERACTIVE SIGN MUSEUM ("LEVHA MÜZESİ")
+// =========================================================================
+let museum = { filter: 'Tümü', selectedId: SIGNS[0].id };
+
+function renderMuseum() {
+  const stage = document.getElementById('app-stage');
+  const filters = ['Tümü', 'Bilgi', 'Uyarı', 'Yasak', 'Mecburi'];
+  const list = museum.filter === 'Tümü' ? SIGNS : SIGNS.filter(s => s.cat === museum.filter);
+  if (!list.some(s => s.id === museum.selectedId)) museum.selectedId = list[0].id;
+  const cur = SIGN_BY_ID[museum.selectedId];
+  const isMastered = save.mastered.includes(cur.id);
+
+  stage.innerHTML = `
+    <div class="space-y-4">
+      <!-- Shape & Color Cheat Sheet -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <span class="text-base">🔺</span><div><strong>Kırmızı Üçgen</strong><div class="text-[var(--muted-foreground)]">Tehlike Uyarısı</div></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <span class="text-base">⭕</span><div><strong>Kırmızı Daire</strong><div class="text-[var(--muted-foreground)]">Yasak & Sınır</div></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <span class="text-base">🟦</span><div><strong>Mavi Kare</strong><div class="text-[var(--muted-foreground)]">Bilgi İşareti</div></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <span class="text-base">🔵</span><div><strong>Mavi Daire</strong><div class="text-[var(--muted-foreground)]">Mecburi Yol</div></div>
+        </div>
+      </div>
+
+      <!-- Featured Sign Card -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] grid grid-cols-1 sm:grid-cols-12 gap-4 items-center anim-fade">
+        <div class="sm:col-span-4 flex justify-center">
+          <div class="w-36 h-36 p-2 rounded-2xl sign-plate">${cur.svg()}</div>
+        </div>
+        <div class="sm:col-span-8 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${catBadgeCls(cur.cat)}">${cur.rule}</span>
+            ${isMastered ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">✓ Öğrenildi</span>` : ''}
+          </div>
+          <h2 class="text-lg font-extrabold">${cur.name}</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${cur.desc}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="speakTR(SIGN_BY_ID['${cur.id}'].name + '. ' + SIGN_BY_ID['${cur.id}'].desc)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              🔊 Sesli Dinle
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills + 28 Sign Grid -->
+      <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${filters.map(f => {
+            const cnt = f === 'Tümü' ? SIGNS.length : SIGNS.filter(x => x.cat === f).length;
+            return `<button onclick="museum.filter='${f}';renderMuseum()" class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${museum.filter === f ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]'}">${f} (${cnt})</button>`;
+          }).join('')}
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-7 gap-2">
+          ${list.map(item => {
+            const active = item.id === cur.id;
+            const done = save.mastered.includes(item.id);
+            return `
+              <button onclick="museum.selectedId='${item.id}';SFX.flip();renderMuseum()" class="relative p-2 rounded-xl border-2 flex flex-col items-center gap-1.5 transition-all cursor-pointer ${active ? 'border-[var(--primary)] bg-[var(--background)] scale-[1.03]' : 'border-[var(--border)] bg-[var(--background)]/50 hover:border-[var(--primary)]/60'}">
+                ${done ? `<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">✓</span>` : ''}
+                <div class="w-12 h-12 p-1 rounded-lg bg-white shadow-sm">${item.svg()}</div>
+                <span class="text-xs font-semibold text-center leading-tight line-clamp-2">${item.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// 9B. 2-İ SINIF ÇARKI (30 ÖĞRENCİ · 30 TEKRARSIZ TRAFİK İŞARETİ SORUSU)
+// =========================================================================
+const CLASS_2I_STUDENTS = [
+  'Alihan', 'Betül Zehra', 'Kerem', 'Defne', 'Zeynep Sare',
+  'Enes', 'Öykü', 'Kaan', 'Hira Su', 'Alya',
+  'Ceyhan Su', 'Zehra', 'Yasin', 'Yavuz', 'Defne Çağla',
+  'Duru', 'Liya', 'Sare', 'Elif Sare', 'Emir',
+  'Alperen', 'Muhammed', 'Eflin Saliha', 'Yusuf', 'Ahmet',
+  'Betül Zümra', 'Huzeyfe', 'Nida Nur', 'Ali Asaf', 'Taylan Özgür'
+];
+
+// Exact 30 unique signs from the 2-İ Görev Dağılımı poster (never repeats!)
+const WHEEL_SIGN_IDS = [
+  'dur', 'yol_ver', 'yaya_gecidi_bilgi', 'okul_gecidi_bilgi', 'mecburi_yaya',
+  'mecburi_bisiklet', 'hastane', 'durak', 'park_yeri', 'ust_gecit',
+  'alt_gecit', 'dikkat', 'isikli_isaret', 'kaygan_yol', 'bisiklet_gecebilir',
+  'kontrolsuz_demiryolu', 'kontrollu_demiryolu', 'yol_calismasi', 'iki_yonlu_trafik', 'kamyon_giremez',
+  'yaya_giremez', 'bisiklet_giremez', 'girisi_olmayan_yol', 'duraklama_park_yasak', 'park_edilmez',
+  'sola_donus_yapilmaz', 'u_donusu_yapilmaz', 'motorlu_tasit_giremez', 'azami_hiz_50', 'tasit_trafigine_kapali'
+];
+
+const WHEEL_COLORS = [
+  '#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6',
+  '#0ea5e9', '#3b82f6', '#6366f1', '#a855f7', '#ec4899'
+];
+
+let wheelRafId = null;
+const wheel = {
+  remainingStudents: [],
+  remainingSignIds: [],
+  history: [],          // [{ name, signId, ok }]
+  angle: 0,
+  spinning: false,
+  startAngle: 0,
+  targetAngle: 0,
+  spinStartTime: 0,
+  spinDuration: 4200,
+  lastTickSlice: -1,
+  pointerKick: 0,
+  activeStudent: null,
+  activeSignId: null,
+  options: [],
+  answered: false,
+  pickedId: null,
+  lastOk: false
+};
+
+function stopWheelAnim() {
+  if (wheelRafId) { cancelAnimationFrame(wheelRafId); wheelRafId = null; }
+  wheel.spinning = false;
+}
+
+function resetWheelSession() {
+  stopWheelAnim();
+  wheel.remainingStudents = CLASS_2I_STUDENTS.slice();
+  wheel.remainingSignIds = shuffle(WHEEL_SIGN_IDS);
+  wheel.history = [];
+  wheel.angle = Math.random() * Math.PI * 2;
+  wheel.spinning = false;
+  wheel.pointerKick = 0;
+  wheel.activeStudent = null;
+  wheel.activeSignId = null;
+  wheel.options = [];
+  wheel.answered = false;
+  wheel.pickedId = null;
+  if (mode === 'wheel') renderWheelMode();
+}
+
+function getWheelSliceUnderPointer(angle, count) {
+  if (count <= 0) return -1;
+  const twoPi = Math.PI * 2;
+  const sliceAngle = twoPi / count;
+  const rel = (((-Math.PI / 2 - angle) % twoPi) + twoPi) % twoPi;
+  return Math.floor(rel / sliceAngle) % count;
+}
+
+function drawWheelCanvas() {
+  const canvas = document.getElementById('wheel-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  const cx = W / 2;
+  const cy = H / 2;
+  const outerR = W * 0.455;
+  const R = outerR - 18;
+  const list = wheel.remainingStudents;
+  const N = list.length;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Soft drop shadow behind wheel
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+  ctx.beginPath();
+  ctx.arc(cx, cy + 10, outerR + 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Golden carnival rim bezel
+  const rimGrad = ctx.createLinearGradient(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
+  rimGrad.addColorStop(0, '#fde047');
+  rimGrad.addColorStop(0.5, '#f59e0b');
+  rimGrad.addColorStop(1, '#d97706');
+  ctx.fillStyle = rimGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Rim bulbs around the golden bezel
+  const bulbCount = 24;
+  for (let b = 0; b < bulbCount; b++) {
+    const ba = (b / bulbCount) * Math.PI * 2 + wheel.angle * 0.25;
+    const bx = cx + Math.cos(ba) * (outerR - 9);
+    const by = cy + Math.sin(ba) * (outerR - 9);
+    ctx.fillStyle = b % 2 === 0 ? '#ffffff' : '#fef08a';
+    ctx.beginPath();
+    ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Wheel Slices
+  if (N === 0) {
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 44px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🏆 BİTTİ!', cx, cy);
+  } else {
+    const sliceAngle = (Math.PI * 2) / N;
+    const fontSize = N > 22 ? 17.5 : N > 14 ? 21 : N > 8 ? 25 : 31;
+
+    for (let i = 0; i < N; i++) {
+      const a0 = wheel.angle + i * sliceAngle;
+      const a1 = a0 + sliceAngle;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = N > 18 ? 2.5 : 3.5;
+      ctx.stroke();
+
+      // Radial student name (clear of top pointer tip!)
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a0 + sliceAngle / 2);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 ${fontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.fillText(list[i], R - 27, 1.5);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(list[i], R - 28, 0);
+      ctx.restore();
+    }
+  }
+
+  // Center glossy 2-İ hub
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 7;
+  ctx.stroke();
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '900 32px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('2-İ', cx, cy + 1);
+
+  // Top 12-o'clock Pointer Arrow (physically kicks slightly as pegs pass!)
+  ctx.save();
+  ctx.translate(cx, cy - outerR + 4);
+  ctx.rotate(wheel.pointerKick);
+  ctx.fillStyle = '#dc2626';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0, 44);
+  ctx.lineTo(-22, -10);
+  ctx.quadraticCurveTo(0, -22, 22, -10);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  ctx.arc(0, 2, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function spinWheel() {
+  if (wheel.spinning) return;
+  if (wheel.remainingStudents.length === 0 || wheel.remainingSignIds.length === 0) return;
+  // Require current active student to answer before spinning again (unless already answered)
+  if (wheel.activeStudent && !wheel.answered) return;
+
+  // Clear previous answered card before starting next spin
+  wheel.activeStudent = null;
+  wheel.activeSignId = null;
+  wheel.options = [];
+  wheel.answered = false;
+  wheel.pickedId = null;
+
+  const N = wheel.remainingStudents.length;
+  const twoPi = Math.PI * 2;
+  const sliceAngle = twoPi / N;
+  const winIdx = Math.floor(Math.random() * N);
+  const insideOffset = (0.22 + Math.random() * 0.56) * sliceAngle;
+  const desiredMod = ((-Math.PI / 2) - (winIdx * sliceAngle + insideOffset) % twoPi + twoPi * 4) % twoPi;
+  const currentMod = ((wheel.angle % twoPi) + twoPi) % twoPi;
+  let delta = desiredMod - currentMod;
+  if (delta < 0) delta += twoPi;
+  const extraSpins = (5 + Math.floor(Math.random() * 3)) * twoPi;
+
+  wheel.startAngle = wheel.angle;
+  wheel.targetAngle = wheel.angle + extraSpins + delta;
+  wheel.spinStartTime = performance.now();
+  wheel.spinDuration = N === 1 ? 1800 : 4100;
+  wheel.spinning = true;
+  wheel.lastTickSlice = getWheelSliceUnderPointer(wheel.angle, N);
+  wheel.pointerKick = 0;
+
+  updateWheelPanelUI();
+
+  function step(now) {
+    const elapsed = now - wheel.spinStartTime;
+    const t = Math.min(1, elapsed / wheel.spinDuration);
+    // Smooth quartic ease-out for dramatic slowdown
+    const ease = 1 - Math.pow(1 - t, 4);
+    wheel.angle = wheel.startAngle + (wheel.targetAngle - wheel.startAngle) * ease;
+
+    const curSlice = getWheelSliceUnderPointer(wheel.angle, N);
+    if (curSlice !== wheel.lastTickSlice && t < 0.995) {
+      wheel.lastTickSlice = curSlice;
+      wheel.pointerKick = -0.28;
+      SFX.tick();
+    }
+    wheel.pointerKick *= 0.82;
+
+    drawWheelCanvas();
+
+    if (t < 1) {
+      wheelRafId = requestAnimationFrame(step);
+    } else {
+      wheel.angle = wheel.targetAngle;
+      wheel.pointerKick = 0;
+      wheel.spinning = false;
+      wheelRafId = null;
+      drawWheelCanvas();
+
+      // Lock selected student & unique unused sign!
+      const landedIdx = getWheelSliceUnderPointer(wheel.angle, N);
+      wheel.activeStudent = wheel.remainingStudents[landedIdx];
+      wheel.activeSignId = wheel.remainingSignIds[0];
+      const sign = SIGN_BY_ID[wheel.activeSignId];
+      wheel.options = pickDistractors(sign, 4);
+      wheel.answered = false;
+      wheel.pickedId = null;
+
+      SFX.bell();
+      updateWheelPanelUI();
+      speakTR(`Sıra ${wheel.activeStudent} adlı öğrencide! Bu trafik işaretinin anlamı nedir?`);
+
+      const qEl = document.getElementById('wheel-question-slot');
+      if (qEl && qEl.scrollIntoView) {
+        try { qEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+  }
+
+  wheelRafId = requestAnimationFrame(step);
+}
+
+function answerWheelQuestion(pickedId) {
+  if (!wheel.activeStudent || wheel.answered) return;
+  const sign = SIGN_BY_ID[wheel.activeSignId];
+  const isOk = pickedId === sign.id;
+  wheel.answered = true;
+  wheel.pickedId = pickedId;
+  wheel.lastOk = isOk;
+
+  // Record history and IMMEDIATELY remove student & sign so neither ever repeats!
+  wheel.history.push({ name: wheel.activeStudent, signId: sign.id, ok: isOk });
+  wheel.remainingStudents = wheel.remainingStudents.filter(n => n !== wheel.activeStudent);
+  wheel.remainingSignIds = wheel.remainingSignIds.filter(id => id !== sign.id);
+
+  if (isOk) {
+    markMastered(sign.id, 20);
+    SFX.correct();
+    speakTR(`Aferin ${wheel.activeStudent}! Doğru cevap: ${sign.name}.`);
+  } else {
+    SFX.wrong();
+    speakTR(`Doğru cevap ${sign.name} olacaktı. ${sign.desc}`);
+  }
+
+  if (wheel.remainingStudents.length === 0) {
+    setTimeout(() => SFX.win(), 500);
+  }
+
+  drawWheelCanvas();
+  updateWheelPanelUI();
+}
+
+function nextWheelTurn() {
+  if (wheel.remainingStudents.length === 0) {
+    renderWheelMode();
+    return;
+  }
+  const topEl = document.getElementById('wheel-top-anchor');
+  if (topEl && topEl.scrollIntoView) {
+    try { topEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  spinWheel();
+}
+
+function updateWheelPanelUI() {
+  const statsSlot = document.getElementById('wheel-stats-slot');
+  const btnSlot = document.getElementById('wheel-btn-slot');
+  const qSlot = document.getElementById('wheel-question-slot');
+  const histSlot = document.getElementById('wheel-history-slot');
+  if (!statsSlot || !btnSlot || !qSlot || !histSlot) return;
+
+  const doneCount = wheel.history.length;
+  const okCount = wheel.history.filter(h => h.ok).length;
+  const remCount = wheel.remainingStudents.length;
+
+  statsSlot.innerHTML = `
+    <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-bold tabular-nums">
+      👥 Kalan: ${remCount} / ${CLASS_2I_STUDENTS.length}
+    </span>
+    <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+      ✓ Doğru: ${okCount} / ${doneCount}
+    </span>
+  `;
+
+  const canSpin = !wheel.spinning && remCount > 0 && (!wheel.activeStudent || wheel.answered);
+  btnSlot.innerHTML = remCount === 0
+    ? `<button onclick="resetWheelSession()" class="px-6 py-3 rounded-xl text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm cursor-pointer hover:opacity-95">🔄 Tüm Sınıfı Sıfırla ve Yeniden Başla</button>`
+    : `<button onclick="spinWheel()" ${canSpin ? '' : 'disabled'} class="px-6 py-3 rounded-xl text-sm font-extrabold transition-all shadow-sm ${canSpin ? 'bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] opacity-50 cursor-default'}">
+        ${wheel.spinning ? '🎡 Çark Dönüyor...' : (wheel.activeStudent && !wheel.answered ? `👇 Önce ${wheel.activeStudent} sorusunu cevaplasın` : `🎡 Çarkı Çevir! (${remCount} öğrenci kaldı)`)}
+      </button>`;
+
+  // Question Panel Directly Below the Wheel
+  if (wheel.activeStudent && wheel.activeSignId) {
+    const sign = SIGN_BY_ID[wheel.activeSignId];
+    const qNum = wheel.answered ? doneCount : doneCount + 1;
+    qSlot.innerHTML = `
+      <div class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)] shadow-md space-y-4 anim-fade">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-lg">🎓</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Soru ${qNum} / ${CLASS_2I_STUDENTS.length}</div>
+              <h3 class="text-base sm:text-lg font-extrabold">Sıra <span class="text-[var(--primary)]">${wheel.activeStudent}</span> adlı öğrencide!</h3>
+            </div>
+          </div>
+          <button onclick="speakTR('Sıra ${wheel.activeStudent} adlı öğrencide. Bu trafik işaretinin anlamı nedir?')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+            🔊 Tekrar Oku
+          </button>
+        </div>
+
+        <!-- Traffic Sign Visual -->
+        <div class="flex flex-col items-center gap-2 py-1">
+          <div class="w-36 h-36 lg:w-44 lg:h-44 p-2 rounded-2xl sign-plate">${sign.svg()}</div>
+          <span class="px-3 py-0.5 rounded-full text-xs font-bold border ${catBadgeCls(sign.cat)}">${sign.rule}</span>
+          <p class="text-sm sm:text-base lg:text-lg font-extrabold text-center pt-1">Bu trafik işaretinin anlamı nedir?</p>
+        </div>
+
+        <!-- 4 Meaning Choices -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${wheel.options.map((opt, idx) => {
+            let cls = 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]';
+            let badge = ['A', 'B', 'C', 'D'][idx];
+            if (wheel.answered) {
+              if (opt.id === sign.id) { cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold'; badge = '✓'; }
+              else if (opt.id === wheel.pickedId) { cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 anim-shake'; badge = '✕'; }
+              else cls = 'bg-[var(--background)] border-[var(--border)] opacity-50';
+            }
+            return `
+              <button onclick="answerWheelQuestion('${opt.id}')" ${wheel.answered ? 'disabled' : ''} class="w-full text-left px-4 py-3 lg:py-3.5 rounded-xl border-2 text-xs sm:text-sm lg:text-base font-semibold flex items-center gap-3 transition-all ${wheel.answered ? 'cursor-default' : 'cursor-pointer'} ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-xs font-extrabold shrink-0">${badge}</span>
+                <span>${opt.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Answer Result + Next Spin Action -->
+        ${wheel.answered ? `
+          <div class="p-3.5 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-3 anim-fade ${wheel.lastOk ? 'bg-emerald-500/10 border-emerald-500/50' : 'bg-amber-500/10 border-amber-500/50'}">
+            <div class="text-xs sm:text-sm flex-1 min-w-[220px] leading-snug">
+              <strong class="${wheel.lastOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}">
+                ${wheel.lastOk ? `🎉 Aferin ${wheel.activeStudent}!` : `Doğru cevap: ${sign.name}.`}
+              </strong>
+              <span> ${sign.desc}</span>
+              <div class="text-xs text-[var(--muted-foreground)] pt-1">✓ ${wheel.activeStudent} çarktan çıkarıldı.</div>
+            </div>
+            <button onclick="nextWheelTurn()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95 shrink-0">
+              ${remCount === 0 ? '🏆 Sınıf Sonucunu Gör' : '🎡 Sıradaki Öğrenci İçin Çevir →'}
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  } else if (remCount === 0) {
+    qSlot.innerHTML = `
+      <div class="p-6 rounded-2xl bg-[var(--card)] border-2 border-emerald-500/50 text-center space-y-4 anim-fade">
+        <div class="text-5xl">🏆🎉</div>
+        <h2 class="text-xl font-extrabold">Tebrikler 2-İ Sınıfı! Tüm 30 Öğrenci Tamamladı!</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Toplam <strong>${okCount} / ${CLASS_2I_STUDENTS.length}</strong> doğru cevap verildi (%${Math.round((okCount / CLASS_2I_STUDENTS.length) * 100)}).
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button onclick="resetWheelSession()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            🔄 Yeni Tur Başlat (30 Öğrenci)
+          </button>
+        </div>
+      </div>
+    `;
+  } else {
+    qSlot.innerHTML = `
+      <div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-3 flex flex-col items-center justify-center min-h-[260px]">
+        <div class="text-5xl">🚦</div>
+        <h3 class="text-base sm:text-lg font-extrabold">Çarkı Çevirmeye Hazırız!</h3>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md leading-relaxed">
+          Soldaki çarkı çevirdiğinde seçilen <strong>2-İ öğrencisinin adı</strong> ve <strong>tekrarsız trafik işareti sorusu</strong> hemen burada büyük ekranda açılacak!
+        </p>
+      </div>
+    `;
+  }
+
+  // Completed Students History Strip
+  if (wheel.history.length > 0) {
+    histSlot.innerHTML = `
+      <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span>📋 Çarktan Çıkan Öğrenciler (${doneCount}/${CLASS_2I_STUDENTS.length})</span>
+          <span class="text-[var(--muted-foreground)]">Her öğrenci ve her levha yalnızca 1 kez çıkar</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${wheel.history.map(h => {
+            const s = SIGN_BY_ID[h.signId];
+            return `
+              <span title="${s.name}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 ${h.ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'}">
+                <span>${h.ok ? '✓' : '✕'}</span>
+                <span>${h.name}</span>
+              </span>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    histSlot.innerHTML = '';
+  }
+}
+
+function renderWheelMode() {
+  if (wheel.remainingStudents.length === 0 && wheel.history.length === 0) {
+    resetWheelSession();
+    return;
+  }
+  const stage = document.getElementById('app-stage');
+  stage.innerHTML = `
+    <div id="wheel-top-anchor" class="space-y-3.5 anim-fade">
+      <!-- Smartboard-friendly 2-column grid (side-by-side on >=1024px, stacked on narrow screens!) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Left: Wheel Main Card -->
+        <div class="lg:col-span-5 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <h2 class="text-base font-extrabold">🎡 2-İ Sınıfı Trafik Çarkı</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Her öğrenci ve soru yalnızca 1 kez çıkar.</p>
+            </div>
+            <button onclick="resetWheelSession()" title="Çarkı 30 öğrenciyle sıfırla" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer">
+              🔄 Sıfırla
+            </button>
+          </div>
+
+          <div id="wheel-stats-slot" class="flex flex-wrap items-center justify-center gap-2 text-xs"></div>
+
+          <!-- Wheel Canvas + Spin Button -->
+          <div class="flex flex-col items-center gap-3">
+            <canvas id="wheel-canvas" width="760" height="760" onclick="spinWheel()" class="w-full cursor-pointer block" style="max-width:410px; aspect-ratio:1/1;"></canvas>
+            <div id="wheel-btn-slot"></div>
+          </div>
+        </div>
+
+        <!-- Right: Student Question Slot (Eye-level next to wheel on smartboards!) -->
+        <div id="wheel-question-slot" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- Completed Students Roster -->
+      <div id="wheel-history-slot"></div>
+    </div>
+  `;
+  drawWheelCanvas();
+  updateWheelPanelUI();
+}
+
+// =========================================================================
+// 10. TOP-LEVEL MODE ROUTER & BOOT
+// =========================================================================
+function setMode(m) {
+  mode = m;
+  stopArcadeTimer();
+  if (m !== 'story') stopCanvasLoop();
+  if (m !== 'wheel') stopWheelAnim();
+  if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+
+  ['wheel', 'story', 'arcade', 'memory', 'museum'].forEach(k => {
+    const el = document.getElementById('nav-' + k);
+    if (!el) return;
+    if (k === mode) {
+      el.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm';
+    } else {
+      el.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]';
+    }
+  });
+
+  if (mode === 'wheel') renderWheelMode();
+  if (mode === 'story') renderStory();
+  if (mode === 'arcade') renderArcade();
+  if (mode === 'memory') { if (!mem.cards.length) initMemory(); else renderMemory(); }
+  if (mode === 'museum') renderMuseum();
+}
+
+persistSave();
+updateAudioButtons();
+setMode('wheel');
+</script>
+</body>
+</html>

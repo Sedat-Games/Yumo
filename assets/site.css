@@ -60,12 +60,17 @@ hr{border:0;border-top:1px solid var(--line);margin:56px 0 0}
 .hero img{width:150px;height:auto;flex:none}
 .hero h1{font-size:2.2rem}
 .hero p{margin:0;font-size:1.1rem}
-@media (max-width:560px){ .hero .wrap{flex-direction:column;align-items:flex-start} .hero img{width:110px} }
+@media (max-width:560px){ .hero .wrap{gap:14px;padding-top:20px;padding-bottom:20px} .hero img{width:92px} .hero h1{font-size:1.6rem} .hero p{font-size:1rem} main{padding-top:14px} }
 .game{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0}
 .game img{width:84px;height:84px;border-radius:18px;flex:none}
 .game h2{margin:0 0 4px}
 .game p{margin:0 0 8px}
-.links{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+.game>a{flex:none}
+.game h2 a{text-decoration:none}
+.links{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;font-weight:600;font-size:.95rem}
+.links .play{background:#1E2A4A;color:#FFFBF3;text-decoration:none;padding:7px 16px;border-radius:999px}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .links .play{background:var(--yellow);color:#1E2A4A} }
+@media (max-width:480px){ .game{gap:14px;padding:16px} .game img{width:72px;height:72px} .links{gap:10px;font-size:.85rem} .links .play{padding:7px 12px} }
 
 /* footer */
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:.9rem}
